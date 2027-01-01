@@ -3,615 +3,1497 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>math-textbooks-latex · AI + LaTeX 数学教材重排检索</title>
+  <title>math-textbooks-latex · 数学教材 LaTeX 矢量书目检索</title>
   <style>
     :root {
-      --bg: #f7f8fa;
-      --surface: #ffffff;
-      --surface-2: #f1f3f7;
-      --text: #151922;
-      --muted: #5a6475;
-      --border: #e2e6ee;
-      --accent: #2563eb;
-      --accent-soft: #eff4ff;
-      --accent-hover: #1d4ed8;
-      --green: #059669;
-      --green-soft: #ecfdf5;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --radius: 14px;
+      --bg: #f7f5f0;
+      --paper: #ffffff;
+      --paper-subtle: #f1eee7;
+      --grid-line: rgba(30, 58, 95, 0.055);
+      --ink: #18202c;
+      --ink-2: #465062;
+      --muted: #707a8a;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1e3a5f;
+      --accent-2: #2d5588;
+      --accent-soft: rgba(30, 58, 95, 0.08);
+      --crimson: #8f2d2d;
+      --crimson-bg: #fdf6f5;
+      --crimson-border: #ead2cf;
+      --shadow-sm: 0 1px 2px rgba(20, 30, 48, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 30, 48, 0.07);
+      --radius: 10px;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Georgia", "Cambria", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Consolas, monospace;
     }
+
     [data-theme="dark"] {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-2: #1f2630;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --border: #30363d;
-      --accent: #58a6ff;
-      --accent-soft: rgba(88, 166, 255, 0.14);
-      --accent-hover: #79b8ff;
-      --green: #3fb950;
-      --green-soft: rgba(63, 185, 80, 0.14);
-      --amber: #f2cc60;
-      --amber-bg: rgba(210, 153, 34, 0.12);
-      --amber-border: rgba(210, 153, 34, 0.35);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --bg: #0e1218;
+      --paper: #151b24;
+      --paper-subtle: #1c2430;
+      --grid-line: rgba(122, 167, 224, 0.05);
+      --ink: #eceae3;
+      --ink-2: #b8c1d0;
+      --muted: #7f8b9e;
+      --border: #262f3e;
+      --border-strong: #374357;
+      --accent: #7aa7e0;
+      --accent-2: #98bdf0;
+      --accent-soft: rgba(122, 167, 224, 0.13);
+      --crimson: #e0a96d;
+      --crimson-bg: rgba(224, 169, 109, 0.08);
+      --crimson-border: rgba(224, 169, 109, 0.28);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
     }
+
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--sans);
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 20px;
+    button, input, select { font-family: inherit; }
+
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
-    .brand h1 {
-      margin: 0 0 6px;
-      font-size: 1.75rem;
-      letter-spacing: -0.02em;
+    .ico-sm { width: 13px; height: 13px; }
+
+    /* ---- Top Navigation Bar ---- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 11px 24px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
+      color: var(--ink);
+      text-decoration: none !important;
     }
-    .badge-ai {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
       color: var(--accent);
-      vertical-align: middle;
+      box-shadow: var(--shadow-sm);
     }
-    .brand p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 700px; }
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-ghost {
+    .brand-name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      background: var(--paper);
+      color: var(--ink-2);
+      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      text-decoration: none !important;
     }
-    .btn-ghost:hover { border-color: var(--accent); text-decoration: none; }
-    .disclaimer-bar {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.86rem;
-      margin-bottom: 20px;
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---- Mathematical Monograph Hero ---- */
+    .hero-wrap {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      position: relative;
+      overflow: hidden;
     }
-    .disclaimer-bar strong { font-weight: 700; }
-    .disclaimer-bar a { color: inherit; text-decoration: underline; }
-    .stats-grid {
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 34px 24px 30px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
     }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .stat-value { font-size: 1.3rem; font-weight: 700; }
-    .controls {
-      background: var(--surface);
+    .hero-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+    .hero-desc {
+      margin: 0 0 16px;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+      max-width: 680px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 26px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .hero-stat strong {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      margin-right: 4px;
+    }
+    .hero-diagram {
+      width: 100%;
+      max-width: 300px;
+      justify-self: end;
+      opacity: 0.92;
+    }
+
+    /* ---- Disclaimer Strip ---- */
+    .notice-strip {
+      max-width: 1260px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+    .notice-box {
+      background: var(--crimson-bg);
+      border: 1px solid var(--crimson-border);
+      border-left: 3px solid var(--crimson);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--ink-2);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .notice-box .ico { color: var(--crimson); margin-top: 3px; }
+    .notice-box strong { color: var(--crimson); font-weight: 600; }
+
+    /* ---- Main Two-Column Academic Layout ---- */
+    .workspace {
+      max-width: 1260px;
+      margin: 20px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ---- Left Sticky Discipline Tree Sidebar ---- */
+    .sidebar {
+      position: sticky;
+      top: 68px;
+      background: var(--paper);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 92px);
+      overflow-y: auto;
+    }
+    .sidebar-head {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .search-wrap { position: relative; flex: 1 1 280px; }
-    .search-wrap input {
-      width: 100%;
-      padding: 11px 38px 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
+    .sidebar-title {
+      font-family: var(--serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
-    .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-    .clear-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
+    .sidebar-reset {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.76rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .sidebar-reset:hover { color: var(--accent); }
+
+    .tree-filter {
+      width: 100%;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .tree-filter:focus { border-color: var(--accent); }
+
+    .tree-all {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .tree-all:hover { background: var(--paper-subtle); }
+    .tree-all.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .tree-group { margin-bottom: 6px; }
+    .tree-group-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .tree-toggle {
+      width: 22px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      transition: transform 0.15s;
+    }
+    .tree-toggle.collapsed svg { transform: rotate(-90deg); }
+    .tree-toggle:hover { color: var(--ink); background: var(--paper-subtle); }
+
+    .tree-group-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s, color 0.14s;
+    }
+    .tree-group-btn:hover { background: var(--paper-subtle); }
+    .tree-group-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+    .sym-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-right: 6px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+    .tree-children {
+      margin: 2px 0 4px 16px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tree-children.hidden { display: none; }
+    .tree-cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.83rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s, color 0.14s;
+    }
+    .tree-cat-btn:hover { background: var(--paper-subtle); color: var(--ink); }
+    .tree-cat-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .tree-cat-btn.active .count-num { color: rgba(255, 255, 255, 0.86); }
+    .cat-sym {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.78rem;
+      opacity: 0.78;
+      margin-right: 6px;
+    }
+    .count-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+    .sub-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .kind-segment {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+    .kind-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.77rem;
+      padding: 5px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .kind-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .upcoming-note {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ---- Main Catalog Area ---- */
+    .catalog-col { min-width: 0; }
+
+    .toolbar {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 38px;
+      padding: 0 64px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--paper);
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      background: var(--paper);
+      pointer-events: none;
+    }
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       cursor: pointer;
       display: none;
+      padding: 4px;
     }
-    .sort-select {
-      padding: 10px 12px;
+    .clear-search:hover { color: var(--ink); }
+
+    .mobile-cat-select { display: none; }
+
+    .ctrl-select {
+      height: 38px;
+      padding: 0 10px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       background: var(--bg);
-      color: var(--text);
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .pill {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 6px 13px;
-      border-radius: 999px;
+      color: var(--ink);
       font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.15s;
+      outline: none;
     }
-    .pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+    .ctrl-select:focus { border-color: var(--accent); }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
     }
-    .result-meta {
-      font-size: 0.85rem;
+    .view-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
       color: var(--muted);
-      margin-bottom: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .view-btn.active { background: var(--paper); color: var(--accent); }
+
+    .status-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 16px;
-    }
-    .book-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+    .active-chips {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: transform 0.15s, border-color 0.15s;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .book-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .cat-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 2px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+      font-size: 0.77rem;
+      font-weight: 500;
     }
-    .date-tag { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-    .book-title { margin: 0; font-size: 1.12rem; line-height: 1.35; }
-    .book-subtitle { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-    .meta-list {
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-    }
-    .size-box {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.83rem;
-    }
-    .size-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .save-pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-    }
-    .bar-track {
-      height: 6px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 7px;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--green);
-      border-radius: 999px;
-    }
-    .tags-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag-chip {
-      font-size: 0.73rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: var(--muted);
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
       cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
     }
-    .tag-chip:hover { color: var(--accent); }
+
+    /* ---- Editorial Book Cards ---- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .book-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 18px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      overflow: hidden;
+    }
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+      border-left-color: var(--accent);
+    }
+    .card-glyph-bg {
+      position: absolute;
+      right: 14px;
+      top: 6px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 3.1rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.065;
+      pointer-events: none;
+      user-select: none;
+    }
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+    .cat-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .kind-pill {
+      font-size: 0.71rem;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--paper-subtle);
+      font-weight: 500;
+    }
+    .card-date {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .book-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.35;
+      padding-right: 26px;
+    }
+    .book-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-family: var(--serif);
+      font-style: italic;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 12px;
+      font-size: 0.81rem;
+      color: var(--ink-2);
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .meta-item span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .meta-item .ico { color: var(--muted); }
+
+    .spec-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--paper-subtle);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-2);
+    }
+    .spec-sep { color: var(--border-strong); }
+
     .card-actions {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 7px;
       flex-wrap: wrap;
     }
-    .btn-primary, .btn-secondary {
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 0.82rem;
+    .act-primary, .act-btn {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       text-decoration: none !important;
+      transition: all 0.14s;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
+    .act-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .act-primary:hover { background: var(--accent-2); }
+    .act-btn {
+      background: var(--paper);
+      color: var(--ink-2);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .empty-state {
-      text-align: center;
-      padding: 56px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
+    .act-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .act-errata {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.77rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .act-errata:hover { color: var(--accent); background: var(--paper-subtle); text-decoration: none; }
+
+    /* ---- Compact Academic Table View ---- */
+    .table-wrap {
+      background: var(--paper);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+    table.catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .catalog-table th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--paper-subtle);
+      white-space: nowrap;
+    }
+    .catalog-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .catalog-table tr:last-child td { border-bottom: none; }
+    .catalog-table tr:hover td { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+    .tbl-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tbl-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .tbl-mono { font-family: var(--mono); font-size: 0.78rem; white-space: nowrap; }
+    .tbl-links { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+    .empty-state {
+      background: var(--paper);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 56px 24px;
+      text-align: center;
       color: var(--muted);
     }
+    .empty-state .empty-sym {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--accent);
+      opacity: 0.5;
+      margin-bottom: 8px;
+    }
+
     footer {
-      margin-top: 40px;
-      padding-top: 20px;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 24px 44px;
       border-top: 1px solid var(--border);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-diagram { display: none; }
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-cat-select { display: inline-block; }
+    }
+    @media (max-width: 600px) {
+      .topbar-inner, .hero-inner, .notice-strip, .workspace, footer { padding-left: 14px; padding-right: 14px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>
-          <span>math-textbooks-latex</span>
-          <span class="badge-ai" id="badge-ai">AI + XeLaTeX</span>
-        </h1>
-        <p id="subtitle"></p>
+  <!-- Top Bar -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="https://github.com/Mossy-Bit/math-textbooks-latex" target="_blank" rel="noopener">
+        <span class="brand-mark">∫</span>
+        <span class="brand-name">math-textbooks-latex</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="nav-btn" href="https://github.com/Mossy-Bit/math-textbooks-latex/tags" target="_blank" rel="noopener" id="link-tags">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span id="nav-tags-label">Tags</span>
+        </a>
+        <a class="nav-btn" href="https://github.com/Mossy-Bit/math-textbooks-latex" target="_blank" rel="noopener">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="nav-btn" id="btn-lang" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="lang-label">English</span>
+        </button>
+        <button class="nav-btn" id="btn-theme" type="button" aria-label="Toggle theme"></button>
       </div>
-      <div class="top-actions">
-        <button class="btn-ghost" id="btn-lang" type="button">中 / EN</button>
-        <button class="btn-ghost" id="btn-theme" type="button">🌓</button>
-        <a class="btn-ghost" id="link-repo" href="https://github.com/Mossy-Bit/math-textbooks-latex" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </header>
-
-    <div class="disclaimer-bar" id="disclaimer-bar"></div>
-
-    <section class="stats-grid" id="stats-grid"></section>
-
-    <section class="controls">
-      <div class="search-row">
-        <div class="search-wrap">
-          <input id="search-input" type="search" autocomplete="off" />
-          <button class="clear-btn" id="clear-btn" type="button" aria-label="Clear">✕</button>
-        </div>
-        <select class="sort-select" id="sort-select"></select>
-      </div>
-      <div class="filter-row" id="category-pills"></div>
-    </section>
-
-    <div class="result-meta">
-      <span id="result-count"></span>
-      <span id="updated-at"></span>
     </div>
+  </nav>
 
-    <main id="books-container"></main>
+  <!-- Monograph Masthead -->
+  <header class="hero-wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow" id="hero-eyebrow">XELATEX VECTOR MONOGRAPHS · AI-ASSISTED TYPESETTING</div>
+        <h1 class="hero-title" id="hero-title"></h1>
+        <p class="hero-desc" id="hero-desc"></p>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
 
-    <footer id="footer-text"></footer>
+      <!-- Custom Geometric Complex-Plane Contour Illustration -->
+      <svg class="hero-diagram" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="currentColor" fill="none" style="color: var(--accent)">
+          <line x1="16" y1="92" x2="284" y2="92" stroke-opacity="0.26" stroke-width="1" />
+          <line x1="142" y1="12" x2="142" y2="156" stroke-opacity="0.26" stroke-width="1" />
+          <path d="M 279 88.5 L 285 92 L 279 95.5" stroke-opacity="0.36" stroke-width="1" />
+          <path d="M 138.5 17 L 142 11 L 145.5 17" stroke-opacity="0.36" stroke-width="1" />
+          <circle cx="142" cy="92" r="46" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3.5 3.5" />
+          <path d="M 86 102 C 76 58, 120 26, 174 35 C 222 43, 240 86, 218 122 C 198 154, 98 148, 86 102 Z"
+                stroke-opacity="0.72" stroke-width="1.5" fill="currentColor" fill-opacity="0.06" />
+          <path d="M 182 32.5 L 192 39 L 180 42.5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="166" cy="78" r="2.8" fill="var(--crimson)" stroke="none" />
+          <circle cx="166" cy="78" r="11" stroke="var(--crimson)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2.5 2.5" />
+          <circle cx="122" cy="110" r="2.4" fill="currentColor" stroke="none" />
+          <text x="268" y="106" fill="var(--muted)" stroke="none" font-family="Georgia, serif" font-style="italic" font-size="11">Re z</text>
+          <text x="149" y="21" fill="var(--muted)" stroke="none" font-family="Georgia, serif" font-style="italic" font-size="11">Im z</text>
+          <text x="225" y="64" fill="currentColor" stroke="none" font-family="Georgia, serif" font-style="italic" font-size="13">γ</text>
+          <text x="180" y="76" fill="var(--crimson)" stroke="none" font-family="Georgia, serif" font-style="italic" font-size="11">z₀</text>
+          <text x="24" y="162" fill="var(--muted)" stroke="none" font-family="Georgia, serif" font-size="11.5">
+            ∮<tspan dy="2.5" font-size="8.5">γ</tspan><tspan dy="-2.5"> f(z) dz = 2πi ∑ Res(f, zₖ)</tspan>
+          </text>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Copyright & Disclaimer Strip -->
+  <div class="notice-strip">
+    <div class="notice-box">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div id="disclaimer-text"></div>
+    </div>
   </div>
 
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Scalable Taxonomy Sidebar -->
+    <aside class="sidebar" aria-label="Discipline Taxonomy">
+      <div class="sidebar-head">
+        <span class="sidebar-title">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span id="sidebar-heading"></span>
+        </span>
+        <button class="sidebar-reset" id="btn-reset-all" type="button"></button>
+      </div>
+
+      <input class="tree-filter" id="tree-filter-input" type="search" style="display:none" />
+
+      <div id="taxonomy-tree"></div>
+
+      <div class="sidebar-divider"></div>
+      <div class="sub-label" id="kind-label"></div>
+      <div class="kind-segment" id="kind-segment"></div>
+
+      <div class="upcoming-note" id="upcoming-note"></div>
+    </aside>
+
+    <!-- Right Catalog & Search Workspace -->
+    <section class="catalog-col">
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="ico search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" autocomplete="off" />
+          <span class="kbd-hint" id="kbd-hint">/</span>
+          <button class="clear-search" id="btn-clear-search" type="button" aria-label="Clear search">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Mobile Grouped Discipline Select (scales cleanly to dozens of sub-disciplines) -->
+        <select class="ctrl-select mobile-cat-select" id="mobile-cat-select" aria-label="Discipline"></select>
+
+        <select class="ctrl-select" id="sort-select" aria-label="Sort"></select>
+
+        <div class="view-switch" role="group" aria-label="View mode">
+          <button class="view-btn active" id="view-grid" type="button" title="Card view">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="view-btn" id="view-table" type="button" title="Table view">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="active-chips" id="active-chips"></div>
+        <span id="result-meta"></span>
+      </div>
+
+      <main id="catalog-mount"></main>
+    </section>
+  </div>
+
+  <footer>
+    <span id="footer-left"></span>
+    <span id="footer-right"></span>
+  </footer>
+
   <script>
+    const ICONS = {
+      sun: '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+      moon: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      chevron: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>',
+      author: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      publisher: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+      pages: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+      isbn: '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="4" y1="6" x2="4" y2="18"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="6" x2="12" y2="18"/><line x1="16" y1="6" x2="16" y2="18"/><line x1="20" y1="6" x2="20" y2="18"/></svg>',
+      preview: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+      download: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      tex: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>',
+      errata: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+      x: '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    };
+
     const I18N = {
       zh: {
-        subtitle: "AI 辅助数学教材 XeLaTeX 矢量重排计划 — 告别百兆模糊扫描件，获取 1~3 MB 无限清晰矢量 PDF 与完整可编译源码。",
-        disclaimer: "<strong>版权免责声明：</strong>全部教材原著版权归原作者与原出版社所有，本仓库维护者不主张原书版权。本项目仅为非商业性质的 AI + LaTeX 排版学习实验，严禁商用，请支持正版图书。版权方如需下架请查看 <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>DISCLAIMER.md</a>。",
-        statBooks: "已收录教材",
-        statPages: "累计矢量页数",
-        statTypeset: "成品 PDF 总计",
-        statSavings: "对比扫描件平均瘦身",
-        searchPlaceholder: "搜索书名（中/英）、作者、出版社、ISBN 或学科关键词（按 / 聚焦）…",
-        sortNewest: "按收录日期（最新优先）",
-        sortSaved: "按体积瘦身比例（高→低）",
-        sortSmallest: "按成品体积（小→大）",
+        title: "数学教材 LaTeX 矢量书目",
+        desc: "由 AI 辅助转写与 XeLaTeX 重排的数学教材索引。矢量 PDF 与完整可编译 LaTeX 源码分开归档，支持全文检索、公式复制与二次校对。",
+        navTags: "Tags 记录",
+        disclaimer: "<strong>原书版权与免责声明：</strong>所收录教材的文字、定理证明、习题与插图之全部著作权均归原作者与原出版社所有，本仓库维护者不主张原书版权。本项目仅为非商业学习与 LaTeX 排版技术实验，严禁商用，请支持正版出版物。版权方如需下架请见 <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>DISCLAIMER.md</a>。",
+        statBooks: "本已收录",
+        statDisciplines: "个数学方向",
+        statPages: "页矢量正文",
+        statUpdated: "更新于",
+        sidebarHeading: "学科目录",
+        reset: "重置",
+        treeFilterPlaceholder: "筛选学科方向…",
+        allBooks: "全部书目",
+        kindLabel: "文献类型",
+        kindAll: "全部",
+        kindTextbook: "教材",
+        kindGuide: "习题/指导",
+        upcomingNote: (names) => `后续可扩展门类：${names.join(" · ")}`,
+        searchPlaceholder: "检索书名（中/英）、作者、出版社、ISBN 或关键词…",
+        sortNewest: "按收录日期",
         sortTitle: "按书名排序",
-        allCategories: "全部学科",
-        resultCount: (shown, total) => `当前显示 ${shown} / ${total} 本教材`,
-        updatedAt: (d) => `目录更新于 ${d}`,
-        pagesUnit: (p) => `${p} 页`,
-        scanVsTypeset: (orig, cur) => `原扫描 ${orig.toFixed(2)} MB → 重排 <strong>${cur.toFixed(2)} MB</strong>`,
-        typesetOnly: (cur) => `矢量重排 <strong>${cur.toFixed(2)} MB</strong>（原扫描：—）`,
-        sourceLabel: (s) => `源码 ZIP ${s.toFixed(2)} MB`,
-        btnPreview: "在线预览 PDF",
-        btnDownloadPdf: "下载 PDF",
-        btnDownloadSrc: "下载源码 ZIP",
-        btnErrata: "反馈勘误",
-        emptyMsg: "没有找到匹配的教材，试试缩短关键词或切换学科筛选。",
-        loadErr: "加载 books.json 失败，请通过 HTTP / GitHub Pages 访问或查看仓库 README.md。",
-        footer: "数据驱动自 books.json · 更新记录见 <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/CHANGELOG.md' target='_blank' rel='noopener'>CHANGELOG.md</a> · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>版权与免责声明</a>",
+        sortPages: "按页数降序",
+        sortSize: "按 PDF 体积升序",
+        resultMeta: (shown, total) => `显示 ${shown} / ${total} 本`,
+        pages: (n) => `${n} 页`,
+        btnPreview: "预览 PDF",
+        btnPdf: "下载 PDF",
+        btnSource: "源码 ZIP",
+        btnErrata: "勘误",
+        tblTitle: "书名与版次",
+        tblCat: "学科方向",
+        tblAuthor: "作者",
+        tblPub: "出版社",
+        tblPages: "页数",
+        tblSize: "PDF / 源码",
+        tblDate: "收录日期",
+        tblAct: "获取",
+        emptyMsg: "未找到符合条件的书目，可尝试更换关键词或清除筛选。",
+        loadErr: "无法读取 books.json，请通过 GitHub Pages 访问或直接浏览仓库 README.md。",
+        footerLeft: "数据源：books.json · 每次更新记录见 GitHub Tags 与 CHANGELOG.md",
+        footerRight: "<a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>版权与免责声明</a> · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/CHANGELOG.md' target='_blank' rel='noopener'>更新日志</a>",
       },
       en: {
-        subtitle: "AI-assisted XeLaTeX vector typesetting archive for math textbooks — crisp 1–3 MB searchable PDFs & full compilable LaTeX sources.",
-        disclaimer: "<strong>Copyright &amp; Disclaimer:</strong> All original book copyrights belong exclusively to their original authors and publishers; the maintainer claims zero ownership over textbook content. Non-commercial AI + LaTeX study experiment only — please support official editions. Rights-holder takedown info in <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>DISCLAIMER.md</a>.",
-        statBooks: "Textbooks",
-        statPages: "Vector Pages",
-        statTypeset: "Total PDF Size",
-        statSavings: "Avg. Reduction vs. Scans",
-        searchPlaceholder: "Search title (ZH/EN), author, publisher, ISBN, or tag (press / to focus)…",
+        title: "LaTeX Vector Catalog of Math Textbooks",
+        desc: "An AI-assisted XeLaTeX typesetting index of classical mathematics textbooks. Searchable vector PDFs and clean compilable TeX archives are stored separately for study and errata verification.",
+        navTags: "Tag Log",
+        disclaimer: "<strong>Copyright &amp; Disclaimer:</strong> All copyrights to the original textbooks belong exclusively to their original authors and publishers; the maintainer claims zero ownership over book content. Non-commercial study and LaTeX typesetting experiment only—please support official editions. Takedown policy in <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>DISCLAIMER.md</a>.",
+        statBooks: "titles",
+        statDisciplines: "sub-disciplines",
+        statPages: "vector pages",
+        statUpdated: "updated",
+        sidebarHeading: "Disciplines",
+        reset: "Reset",
+        treeFilterPlaceholder: "Filter sub-disciplines…",
+        allBooks: "All Titles",
+        kindLabel: "Category",
+        kindAll: "All",
+        kindTextbook: "Textbooks",
+        kindGuide: "Guides",
+        upcomingNote: (names) => `Planned branches: ${names.join(" · ")}`,
+        searchPlaceholder: "Search title (ZH/EN), author, publisher, ISBN, or tag…",
         sortNewest: "Newest Added",
-        sortSaved: "Highest Size Reduction",
-        sortSmallest: "Smallest PDF First",
         sortTitle: "Title A–Z",
-        allCategories: "All Disciplines",
-        resultCount: (shown, total) => `Showing ${shown} of ${total} textbooks`,
-        updatedAt: (d) => `Catalog updated ${d}`,
-        pagesUnit: (p) => `${p} pp.`,
-        scanVsTypeset: (orig, cur) => `Scan ${orig.toFixed(2)} MB → LaTeX <strong>${cur.toFixed(2)} MB</strong>`,
-        typesetOnly: (cur) => `LaTeX PDF <strong>${cur.toFixed(2)} MB</strong> (Scan: —)`,
-        sourceLabel: (s) => `Source ZIP ${s.toFixed(2)} MB`,
-        btnPreview: "Preview PDF",
-        btnDownloadPdf: "Download PDF",
-        btnDownloadSrc: "Source ZIP",
+        sortPages: "Most Pages",
+        sortSize: "Smallest PDF",
+        resultMeta: (shown, total) => `${shown} of ${total} titles`,
+        pages: (n) => `${n} pp.`,
+        btnPreview: "Preview",
+        btnPdf: "PDF",
+        btnSource: "TeX ZIP",
         btnErrata: "Errata",
-        emptyMsg: "No matching textbooks found. Try another keyword or switch discipline filters.",
-        loadErr: "Failed to load books.json. Please view via GitHub Pages or inspect README.en.md directly.",
-        footer: "Powered by books.json · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/CHANGELOG.md' target='_blank' rel='noopener'>CHANGELOG.md</a> · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>Copyright &amp; Disclaimer</a>",
+        tblTitle: "Title & Edition",
+        tblCat: "Discipline",
+        tblAuthor: "Author",
+        tblPub: "Publisher",
+        tblPages: "Pages",
+        tblSize: "PDF / TeX",
+        tblDate: "Added",
+        tblAct: "Files",
+        emptyMsg: "No matching titles found. Try a broader keyword or clear active filters.",
+        loadErr: "Failed to load books.json. Please view via GitHub Pages or inspect README.en.md.",
+        footerLeft: "Index powered by books.json · Batch logs recorded in GitHub Tags & CHANGELOG.md",
+        footerRight: "<a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>Copyright &amp; Disclaimer</a> · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/CHANGELOG.md' target='_blank' rel='noopener'>Changelog</a>",
       },
     };
 
     const state = {
       lang: localStorage.getItem("mtl_lang") || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"),
       theme: localStorage.getItem("mtl_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      group: "all",
       category: "all",
+      kind: "all",
       query: "",
+      treeQuery: "",
       sort: "newest",
+      view: localStorage.getItem("mtl_view") || "grid",
+      collapsedGroups: new Set(),
       data: null,
     };
 
-    function applyTheme() {
-      document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
     function encodePath(p) {
       return p.split("/").map((seg) => encodeURIComponent(seg)).join("/");
     }
 
-    function savedPct(b) {
-      if (!b.original_size_mb || b.original_size_mb <= 0) return -1;
-      return (1 - b.typeset_size_mb / b.original_size_mb) * 100;
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btn-theme").innerHTML = state.theme === "dark" ? ICONS.sun : ICONS.moon;
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function renderStaticUI() {
+    function renderStatic() {
       const t = I18N[state.lang];
       document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-      document.getElementById("subtitle").textContent = t.subtitle;
-      document.getElementById("disclaimer-bar").innerHTML = t.disclaimer;
+      document.getElementById("hero-title").textContent = t.title;
+      document.getElementById("hero-desc").textContent = t.desc;
+      document.getElementById("nav-tags-label").textContent = t.navTags;
+      document.getElementById("lang-label").textContent = state.lang === "zh" ? "English" : "简体中文";
+      document.getElementById("disclaimer-text").innerHTML = t.disclaimer;
+      document.getElementById("sidebar-heading").textContent = t.sidebarHeading;
+      document.getElementById("btn-reset-all").textContent = t.reset;
+      document.getElementById("tree-filter-input").placeholder = t.treeFilterPlaceholder;
+      document.getElementById("kind-label").textContent = t.kindLabel;
       document.getElementById("search-input").placeholder = t.searchPlaceholder;
-      document.getElementById("footer-text").innerHTML = t.footer;
-      document.getElementById("btn-lang").textContent = state.lang === "zh" ? "English" : "简体中文";
+      document.getElementById("footer-left").textContent = t.footerLeft;
+      document.getElementById("footer-right").innerHTML = t.footerRight;
 
       const sortEl = document.getElementById("sort-select");
       sortEl.innerHTML = [
         ["newest", t.sortNewest],
-        ["saved", t.sortSaved],
-        ["smallest", t.sortSmallest],
         ["title", t.sortTitle],
+        ["pages", t.sortPages],
+        ["size", t.sortSize],
       ].map(([v, label]) => `<option value="${v}" ${state.sort === v ? "selected" : ""}>${label}</option>`).join("");
+
+      const kindEl = document.getElementById("kind-segment");
+      kindEl.innerHTML = [
+        ["all", t.kindAll],
+        ["textbook", t.kindTextbook],
+        ["guide", t.kindGuide],
+      ].map(([v, label]) => `<button type="button" class="kind-btn ${state.kind === v ? "active" : ""}" data-kind="${v}">${label}</button>`).join("");
+      kindEl.querySelectorAll(".kind-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.kind = btn.dataset.kind;
+          renderStatic();
+          renderCatalog();
+        });
+      });
+
+      document.getElementById("view-grid").classList.toggle("active", state.view === "grid");
+      document.getElementById("view-table").classList.toggle("active", state.view === "table");
     }
 
-    function renderStats() {
+    function renderHeroStats() {
       if (!state.data) return;
       const t = I18N[state.lang];
       const books = state.data.books;
-      const totalPages = books.reduce((a, b) => a + b.pages, 0);
-      const totalTypeset = books.reduce((a, b) => a + b.typeset_size_mb, 0);
-      const withScan = books.filter((b) => b.original_size_mb && b.original_size_mb > 0);
-      const scanSum = withScan.reduce((a, b) => a + b.original_size_mb, 0);
-      const scanTypesetSum = withScan.reduce((a, b) => a + b.typeset_size_mb, 0);
-      const avgSave = scanSum > 0 ? "-" + ((1 - scanTypesetSum / scanSum) * 100).toFixed(1) + "%" : "—";
-
-      document.getElementById("stats-grid").innerHTML = `
-        <div class="stat-card"><div class="stat-label">${t.statBooks}</div><div class="stat-value">${books.length}</div></div>
-        <div class="stat-card"><div class="stat-label">${t.statPages}</div><div class="stat-value">${totalPages.toLocaleString()}</div></div>
-        <div class="stat-card"><div class="stat-label">${t.statTypeset}</div><div class="stat-value">${totalTypeset.toFixed(2)} MB</div></div>
-        <div class="stat-card"><div class="stat-label">${t.statSavings}</div><div class="stat-value" style="color:var(--green)">${avgSave}</div></div>
+      const discCount = new Set(books.map((b) => b.category)).size;
+      const pagesSum = books.reduce((a, b) => a + b.pages, 0);
+      document.getElementById("hero-stats").innerHTML = `
+        <span class="hero-stat"><strong>${books.length}</strong>${t.statBooks}</span>
+        <span class="hero-stat"><strong>${discCount}</strong>${t.statDisciplines}</span>
+        <span class="hero-stat"><strong>${pagesSum.toLocaleString()}</strong>${t.statPages}</span>
+        <span class="hero-stat">${t.statUpdated} <strong>${esc(state.data.updated_at)}</strong></span>
       `;
-      document.getElementById("updated-at").textContent = t.updatedAt(state.data.updated_at);
     }
 
-    function renderCategories() {
+    function renderTaxonomy() {
       if (!state.data) return;
       const t = I18N[state.lang];
-      const counts = {};
-      for (const b of state.data.books) counts[b.category] = (counts[b.category] || 0) + 1;
+      const books = state.data.books;
+      const groups = [...state.data.groups].sort((a, b) => (a.order || 99) - (b.order || 99));
       const cats = [...state.data.categories].sort((a, b) => (a.order || 99) - (b.order || 99));
-      const pills = [
-        `<button class="pill ${state.category === "all" ? "active" : ""}" data-cat="all">${t.allCategories} (${state.data.books.length})</button>`,
-        ...cats.map((c) => {
-          const label = state.lang === "zh" ? c.name_zh : c.name_en;
-          return `<button class="pill ${state.category === c.id ? "active" : ""}" data-cat="${c.id}">${escapeHtml(label)} (${counts[c.id] || 0})</button>`;
-        }),
-      ];
-      const el = document.getElementById("category-pills");
-      el.innerHTML = pills.join("");
-      el.querySelectorAll(".pill").forEach((btn) => {
+
+      const catCount = {};
+      for (const b of books) catCount[b.category] = (catCount[b.category] || 0) + 1;
+
+      const treeFilterEl = document.getElementById("tree-filter-input");
+      treeFilterEl.style.display = cats.length > 6 ? "block" : "none";
+      const tq = state.treeQuery.toLowerCase();
+
+      const upcomingNames = [];
+      let html = `
+        <button type="button" class="tree-all ${state.group === "all" && state.category === "all" ? "active" : ""}" data-all="1">
+          <span>${t.allBooks}</span>
+          <span class="count-num">${books.length}</span>
+        </button>
+      `;
+
+      const mobileOpts = [`<option value="all:all">${t.allBooks} (${books.length})</option>`];
+
+      for (const grp of groups) {
+        const grpCats = cats.filter((c) => c.group === grp.id && (catCount[c.id] || 0) > 0);
+        const grpTotal = grpCats.reduce((sum, c) => sum + (catCount[c.id] || 0), 0);
+        const grpName = state.lang === "zh" ? grp.name_zh : grp.name_en;
+
+        if (grpTotal === 0) {
+          upcomingNames.push(`${grp.symbol} ${grpName}`);
+          continue;
+        }
+
+        const filteredCats = tq
+          ? grpCats.filter((c) => (c.name_zh + " " + c.name_en + " " + grpName).toLowerCase().includes(tq))
+          : grpCats;
+        if (tq && filteredCats.length === 0) continue;
+
+        const isCollapsed = !tq && state.collapsedGroups.has(grp.id);
+        const isGroupActive = state.group === grp.id && state.category === "all";
+
+        html += `
+          <div class="tree-group">
+            <div class="tree-group-row">
+              <button type="button" class="tree-toggle ${isCollapsed ? "collapsed" : ""}" data-toggle="${grp.id}" aria-label="Toggle group">${ICONS.chevron}</button>
+              <button type="button" class="tree-group-btn ${isGroupActive ? "active" : ""}" data-group="${grp.id}">
+                <span><span class="sym-badge">${esc(grp.symbol)}</span>${esc(grpName)}</span>
+                <span class="count-num">${grpTotal}</span>
+              </button>
+            </div>
+            <div class="tree-children ${isCollapsed ? "hidden" : ""}">
+              ${filteredCats.map((c) => {
+                const cname = state.lang === "zh" ? c.name_zh : c.name_en;
+                return `
+                  <button type="button" class="tree-cat-btn ${state.category === c.id ? "active" : ""}" data-cat="${c.id}" data-parent="${grp.id}">
+                    <span><span class="cat-sym">${esc(c.symbol || "§")}</span>${esc(cname)}</span>
+                    <span class="count-num">${catCount[c.id]}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+
+        mobileOpts.push(`<optgroup label="${esc(grp.symbol)} ${esc(grpName)} (${grpTotal})">`);
+        mobileOpts.push(`<option value="group:${grp.id}" ${isGroupActive ? "selected" : ""}>${esc(grpName)} — ${t.kindAll} (${grpTotal})</option>`);
+        for (const c of grpCats) {
+          const cname = state.lang === "zh" ? c.name_zh : c.name_en;
+          mobileOpts.push(`<option value="cat:${c.id}" ${state.category === c.id ? "selected" : ""}>${esc(cname)} (${catCount[c.id]})</option>`);
+        }
+        mobileOpts.push(`</optgroup>`);
+      }
+
+      const mount = document.getElementById("taxonomy-tree");
+      mount.innerHTML = html;
+
+      mount.querySelector("[data-all]")?.addEventListener("click", () => {
+        state.group = "all";
+        state.category = "all";
+        renderTaxonomy();
+        renderCatalog();
+      });
+      mount.querySelectorAll("[data-toggle]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          const gid = btn.dataset.toggle;
+          if (state.collapsedGroups.has(gid)) state.collapsedGroups.delete(gid);
+          else state.collapsedGroups.add(gid);
+          renderTaxonomy();
+        });
+      });
+      mount.querySelectorAll("[data-group]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.group = btn.dataset.group;
+          state.category = "all";
+          state.collapsedGroups.delete(state.group);
+          renderTaxonomy();
+          renderCatalog();
+        });
+      });
+      mount.querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.group = btn.dataset.parent;
           state.category = btn.dataset.cat;
-          renderCategories();
-          renderBooks();
+          renderTaxonomy();
+          renderCatalog();
+        });
+      });
+
+      const mobileSel = document.getElementById("mobile-cat-select");
+      mobileSel.innerHTML = mobileOpts.join("");
+
+      const upcomingEl = document.getElementById("upcoming-note");
+      upcomingEl.textContent = upcomingNames.length ? t.upcomingNote(upcomingNames) : "";
+    }
+
+    function getFilteredBooks() {
+      const catById = Object.fromEntries(state.data.categories.map((c) => [c.id, c]));
+      const tokens = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+
+      return state.data.books
+        .filter((b) => {
+          const c = catById[b.category];
+          if (state.category !== "all" && b.category !== state.category) return false;
+          if (state.category === "all" && state.group !== "all" && (!c || c.group !== state.group)) return false;
+          if (state.kind !== "all" && (b.kind || "textbook") !== state.kind) return false;
+          if (tokens.length) {
+            const hay = [
+              b.std_name, b.title, b.title_en, b.edition, b.edition_en,
+              b.author, b.author_en, b.publisher, b.publisher_en, b.isbn,
+              b.category, c?.name_zh, c?.name_en, ...(b.tags || []),
+            ].join(" ").toLowerCase();
+            if (!tokens.every((tok) => hay.includes(tok))) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (state.sort === "newest") return b.added_at.localeCompare(a.added_at) || a.std_name.localeCompare(b.std_name);
+          if (state.sort === "pages") return b.pages - a.pages;
+          if (state.sort === "size") return a.typeset_size_mb - b.typeset_size_mb;
+          return (state.lang === "zh" ? a.title : a.title_en).localeCompare(state.lang === "zh" ? b.title : b.title_en);
+        });
+    }
+
+    function renderActiveChips() {
+      const t = I18N[state.lang];
+      const grpMap = Object.fromEntries(state.data.groups.map((g) => [g.id, g]));
+      const catMap = Object.fromEntries(state.data.categories.map((c) => [c.id, c]));
+      const chips = [];
+
+      if (state.category !== "all" && catMap[state.category]) {
+        const c = catMap[state.category];
+        const g = grpMap[c.group];
+        const label = state.lang === "zh" ? `${g?.name_zh ?? ""} › ${c.name_zh}` : `${g?.name_en ?? ""} › ${c.name_en}`;
+        chips.push(`<span class="filter-chip">${esc(label)} <button data-clear="cat">${ICONS.x}</button></span>`);
+      } else if (state.group !== "all" && grpMap[state.group]) {
+        const g = grpMap[state.group];
+        const label = state.lang === "zh" ? g.name_zh : g.name_en;
+        chips.push(`<span class="filter-chip">${esc(g.symbol)} ${esc(label)} <button data-clear="cat">${ICONS.x}</button></span>`);
+      }
+      if (state.kind !== "all") {
+        const label = state.kind === "guide" ? t.kindGuide : t.kindTextbook;
+        chips.push(`<span class="filter-chip">${esc(label)} <button data-clear="kind">${ICONS.x}</button></span>`);
+      }
+      if (state.query) {
+        chips.push(`<span class="filter-chip">“${esc(state.query)}” <button data-clear="query">${ICONS.x}</button></span>`);
+      }
+
+      const mount = document.getElementById("active-chips");
+      mount.innerHTML = chips.join("");
+      mount.querySelectorAll("[data-clear]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const what = btn.dataset.clear;
+          if (what === "cat") { state.group = "all"; state.category = "all"; renderTaxonomy(); }
+          if (what === "kind") { state.kind = "all"; renderStatic(); }
+          if (what === "query") {
+            state.query = "";
+            document.getElementById("search-input").value = "";
+            updateSearchDecor();
+          }
+          renderCatalog();
         });
       });
     }
 
-    function matchesQuery(b, q) {
-      if (!q) return true;
-      const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
-      const haystack = [
-        b.std_name, b.title, b.title_en, b.edition, b.edition_en,
-        b.author, b.author_en, b.publisher, b.publisher_en, b.isbn,
-        b.category, ...(b.tags || []),
-      ].join(" ").toLowerCase();
-      return tokens.every((tok) => haystack.includes(tok));
-    }
-
-    function renderBooks() {
+    function renderCatalog() {
       if (!state.data) return;
       const t = I18N[state.lang];
+      const list = getFilteredBooks();
       const repo = state.data.repository;
       const branch = state.data.default_branch;
       const catMap = Object.fromEntries(state.data.categories.map((c) => [c.id, c]));
 
-      let list = state.data.books.filter(
-        (b) => (state.category === "all" || b.category === state.category) && matchesQuery(b, state.query)
-      );
+      renderActiveChips();
+      document.getElementById("result-meta").textContent = t.resultMeta(list.length, state.data.books.length);
 
-      list.sort((a, b) => {
-        if (state.sort === "newest") return b.added_at.localeCompare(a.added_at) || a.std_name.localeCompare(b.std_name);
-        if (state.sort === "saved") return savedPct(b) - savedPct(a);
-        if (state.sort === "smallest") return a.typeset_size_mb - b.typeset_size_mb;
-        const ka = state.lang === "zh" ? a.title : a.title_en;
-        const kb = state.lang === "zh" ? b.title : b.title_en;
-        return ka.localeCompare(kb);
-      });
-
-      document.getElementById("result-count").textContent = t.resultCount(list.length, state.data.books.length);
-      const container = document.getElementById("books-container");
-
+      const mount = document.getElementById("catalog-mount");
       if (list.length === 0) {
-        container.innerHTML = `<div class="empty-state">${t.emptyMsg}</div>`;
+        mount.innerHTML = `<div class="empty-state"><div class="empty-sym">∅</div><div>${t.emptyMsg}</div></div>`;
         return;
       }
 
-      container.innerHTML = `<div class="books-grid">${list.map((b) => {
-        const cat = catMap[b.category];
-        const catName = cat ? (state.lang === "zh" ? cat.name_zh : cat.name_en) : b.category;
-        const titleMain = state.lang === "zh"
+      const buildUrls = (b) => ({
+        preview: `https://github.com/${repo}/blob/${branch}/${encodePath(b.pdf_path)}`,
+        pdf: `https://github.com/${repo}/raw/${branch}/${encodePath(b.pdf_path)}`,
+        src: `https://github.com/${repo}/raw/${branch}/${encodePath(b.source_path)}`,
+        errata: `https://github.com/${repo}/issues/new?template=errata_report.yml&title=${encodeURIComponent("[Errata] " + b.std_name)}`,
+      });
+
+      if (state.view === "table") {
+        mount.innerHTML = `
+          <div class="table-wrap">
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th>${t.tblTitle}</th>
+                  <th>${t.tblCat}</th>
+                  <th>${t.tblAuthor}</th>
+                  <th>${t.tblPub}</th>
+                  <th>${t.tblPages}</th>
+                  <th>${t.tblSize}</th>
+                  <th>${t.tblDate}</th>
+                  <th>${t.tblAct}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((b) => {
+                  const c = catMap[b.category];
+                  const cname = c ? (state.lang === "zh" ? c.name_zh : c.name_en) : b.category;
+                  const mainT = state.lang === "zh"
+                    ? `${b.title}${b.edition && !b.title.includes(b.edition) ? `（${b.edition}）` : ""}`
+                    : `${b.title_en}${b.edition_en ? ` (${b.edition_en})` : ""}`;
+                  const subT = state.lang === "zh" ? b.title_en : b.std_name;
+                  const u = buildUrls(b);
+                  return `
+                    <tr>
+                      <td><div class="tbl-title">${esc(mainT)}</div><div class="tbl-sub">${esc(subT)}</div></td>
+                      <td>${esc(cname)}</td>
+                      <td>${esc(state.lang === "zh" ? b.author : b.author_en)}</td>
+                      <td>${esc(state.lang === "zh" ? b.publisher : b.publisher_en)} (${b.publish_year})</td>
+                      <td class="tbl-mono">${b.pages}</td>
+                      <td class="tbl-mono">${b.typeset_size_mb.toFixed(2)} / ${b.source_size_mb.toFixed(2)} MB</td>
+                      <td class="tbl-mono">${esc(b.added_at)}</td>
+                      <td>
+                        <div class="tbl-links">
+                          <a href="${u.preview}" target="_blank" rel="noopener">${t.btnPreview}</a>
+                          <a href="${u.pdf}" target="_blank" rel="noopener">PDF</a>
+                          <a href="${u.src}" target="_blank" rel="noopener">TeX</a>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      mount.innerHTML = `<div class="cards-grid">${list.map((b) => {
+        const c = catMap[b.category];
+        const cname = c ? (state.lang === "zh" ? c.name_zh : c.name_en) : b.category;
+        const glyph = c?.symbol || "§";
+        const kindLabel = (b.kind === "guide") ? t.kindGuide : t.kindTextbook;
+        const mainT = state.lang === "zh"
           ? `${b.title}${b.edition && !b.title.includes(b.edition) ? `（${b.edition}）` : ""}`
           : `${b.title_en}${b.edition_en ? ` (${b.edition_en})` : ""}`;
-        const titleSub = state.lang === "zh" ? b.title_en : b.std_name;
+        const subT = state.lang === "zh" ? b.title_en : b.std_name;
         const author = state.lang === "zh" ? b.author : b.author_en;
-        const publisher = state.lang === "zh" ? b.publisher : b.publisher_en;
-        const pct = savedPct(b);
-        const barRatio = pct >= 0 ? Math.max(3, Math.min(100, (b.typeset_size_mb / b.original_size_mb) * 100)) : 0;
-
-        const pdfPreview = `https://github.com/${repo}/blob/${branch}/${encodePath(b.pdf_path)}`;
-        const pdfRaw = `https://github.com/${repo}/raw/${branch}/${encodePath(b.pdf_path)}`;
-        const srcRaw = `https://github.com/${repo}/raw/${branch}/${encodePath(b.source_path)}`;
-        const errataUrl = `https://github.com/${repo}/issues/new?template=errata_report.yml&title=${encodeURIComponent("[Errata] " + b.std_name)}`;
+        const pub = `${state.lang === "zh" ? b.publisher : b.publisher_en} (${b.publish_year})`;
+        const u = buildUrls(b);
 
         return `
           <article class="book-card">
-            <div class="card-top">
-              <span class="cat-tag">${escapeHtml(catName)}</span>
-              <span class="date-tag">${escapeHtml(b.added_at)}</span>
+            <div class="card-glyph-bg" aria-hidden="true">${esc(glyph)}</div>
+            <div class="card-eyebrow">
+              <span class="cat-crumb">
+                <span>${esc(cname)}</span>
+                <span class="kind-pill">${esc(kindLabel)}</span>
+              </span>
+              <span class="card-date">${esc(b.added_at)}</span>
             </div>
             <div>
-              <h2 class="book-title">${escapeHtml(titleMain)}</h2>
-              <div class="book-subtitle">${escapeHtml(titleSub)}</div>
+              <h2 class="book-title">${esc(mainT)}</h2>
+              <div class="book-sub">${esc(subT)}</div>
             </div>
-            <div class="meta-list">
-              <span>👤 ${escapeHtml(author)}</span>
-              <span>🏛️ ${escapeHtml(publisher)} (${b.publish_year})</span>
-              <span>📄 ${t.pagesUnit(b.pages)}</span>
-              <span>🔖 ${escapeHtml(b.isbn)}</span>
+            <div class="meta-grid">
+              <div class="meta-item">${ICONS.author}<span title="${esc(author)}">${esc(author)}</span></div>
+              <div class="meta-item">${ICONS.publisher}<span title="${esc(pub)}">${esc(pub)}</span></div>
+              <div class="meta-item">${ICONS.pages}<span>${t.pages(b.pages)}</span></div>
+              <div class="meta-item">${ICONS.isbn}<span>${esc(b.isbn)}</span></div>
             </div>
-            <div class="size-box">
-              <div class="size-row">
-                <span>${pct >= 0 ? t.scanVsTypeset(b.original_size_mb, b.typeset_size_mb) : t.typesetOnly(b.typeset_size_mb)}</span>
-                ${pct >= 0 ? `<span class="save-pill">-${pct.toFixed(1)}%</span>` : ""}
-              </div>
-              ${pct >= 0 ? `<div class="bar-track" title="LaTeX / Scan"><div class="bar-fill" style="width:${barRatio.toFixed(1)}%"></div></div>` : ""}
-              <div style="margin-top:6px;color:var(--muted);font-size:0.78rem;">${t.sourceLabel(b.source_size_mb)} · ${escapeHtml(b.engine)}</div>
-            </div>
-            <div class="tags-wrap">
-              ${(b.tags || []).slice(0, 5).map((tag) => `<span class="tag-chip" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</span>`).join("")}
+            <div class="spec-strip">
+              <span>PDF ${b.typeset_size_mb.toFixed(2)} MB</span>
+              <span class="spec-sep">/</span>
+              <span>TeX ${b.source_size_mb.toFixed(2)} MB</span>
+              <span class="spec-sep">/</span>
+              <span>${esc(b.engine)}</span>
             </div>
             <div class="card-actions">
-              <a class="btn-primary" href="${pdfPreview}" target="_blank" rel="noopener">${t.btnPreview}</a>
-              <a class="btn-secondary" href="${pdfRaw}" target="_blank" rel="noopener">⬇ ${t.btnDownloadPdf}</a>
-              <a class="btn-secondary" href="${srcRaw}" target="_blank" rel="noopener">📦 ${t.btnDownloadSrc}</a>
-              <a class="btn-secondary" href="${errataUrl}" target="_blank" rel="noopener">✏️ ${t.btnErrata}</a>
+              <a class="act-primary" href="${u.preview}" target="_blank" rel="noopener">${ICONS.preview}<span>${t.btnPreview}</span></a>
+              <a class="act-btn" href="${u.pdf}" target="_blank" rel="noopener">${ICONS.download}<span>${t.btnPdf}</span></a>
+              <a class="act-btn" href="${u.src}" target="_blank" rel="noopener">${ICONS.tex}<span>${t.btnSource}</span></a>
+              <a class="act-errata" href="${u.errata}" target="_blank" rel="noopener">${ICONS.errata}<span>${t.btnErrata}</span></a>
             </div>
           </article>
         `;
       }).join("")}</div>`;
+    }
 
-      container.querySelectorAll(".tag-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const input = document.getElementById("search-input");
-          state.query = chip.dataset.tag;
-          input.value = state.query;
-          document.getElementById("clear-btn").style.display = "block";
-          renderBooks();
-        });
-      });
+    function updateSearchDecor() {
+      const hasVal = Boolean(state.query);
+      document.getElementById("btn-clear-search").style.display = hasVal ? "inline-flex" : "none";
+      document.getElementById("kbd-hint").style.display = hasVal ? "none" : "inline-block";
     }
 
     async function init() {
       applyTheme();
-      renderStaticUI();
-
-      document.getElementById("btn-lang").addEventListener("click", () => {
-        state.lang = state.lang === "zh" ? "en" : "zh";
-        localStorage.setItem("mtl_lang", state.lang);
-        renderStaticUI();
-        renderStats();
-        renderCategories();
-        renderBooks();
-      });
+      renderStatic();
 
       document.getElementById("btn-theme").addEventListener("click", () => {
         state.theme = state.theme === "dark" ? "light" : "dark";
@@ -619,28 +1501,81 @@
         applyTheme();
       });
 
+      document.getElementById("btn-lang").addEventListener("click", () => {
+        state.lang = state.lang === "zh" ? "en" : "zh";
+        localStorage.setItem("mtl_lang", state.lang);
+        renderStatic();
+        renderHeroStats();
+        renderTaxonomy();
+        renderCatalog();
+      });
+
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        state.group = "all";
+        state.category = "all";
+        state.kind = "all";
+        state.query = "";
+        state.treeQuery = "";
+        document.getElementById("search-input").value = "";
+        document.getElementById("tree-filter-input").value = "";
+        updateSearchDecor();
+        renderStatic();
+        renderTaxonomy();
+        renderCatalog();
+      });
+
       const searchInput = document.getElementById("search-input");
-      const clearBtn = document.getElementById("clear-btn");
       searchInput.addEventListener("input", (e) => {
         state.query = e.target.value.trim();
-        clearBtn.style.display = state.query ? "block" : "none";
-        renderBooks();
+        updateSearchDecor();
+        renderCatalog();
       });
-      clearBtn.addEventListener("click", () => {
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
         state.query = "";
         searchInput.value = "";
-        clearBtn.style.display = "none";
+        updateSearchDecor();
         searchInput.focus();
-        renderBooks();
+        renderCatalog();
+      });
+
+      document.getElementById("tree-filter-input").addEventListener("input", (e) => {
+        state.treeQuery = e.target.value.trim();
+        renderTaxonomy();
+      });
+
+      document.getElementById("mobile-cat-select").addEventListener("change", (e) => {
+        const [kind, val] = e.target.value.split(":");
+        if (kind === "all") { state.group = "all"; state.category = "all"; }
+        else if (kind === "group") { state.group = val; state.category = "all"; }
+        else if (kind === "cat") {
+          const cat = state.data.categories.find((c) => c.id === val);
+          state.group = cat ? cat.group : "all";
+          state.category = val;
+        }
+        renderTaxonomy();
+        renderCatalog();
       });
 
       document.getElementById("sort-select").addEventListener("change", (e) => {
         state.sort = e.target.value;
-        renderBooks();
+        renderCatalog();
+      });
+
+      document.getElementById("view-grid").addEventListener("click", () => {
+        state.view = "grid";
+        localStorage.setItem("mtl_view", "grid");
+        renderStatic();
+        renderCatalog();
+      });
+      document.getElementById("view-table").addEventListener("click", () => {
+        state.view = "table";
+        localStorage.setItem("mtl_view", "table");
+        renderStatic();
+        renderCatalog();
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "/" && document.activeElement !== searchInput) {
+        if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
           e.preventDefault();
           searchInput.focus();
         }
@@ -650,11 +1585,11 @@
         const res = await fetch("./books.json", { cache: "no-store" });
         if (!res.ok) throw new Error(res.statusText);
         state.data = await res.json();
-        renderStats();
-        renderCategories();
-        renderBooks();
+        renderHeroStats();
+        renderTaxonomy();
+        renderCatalog();
       } catch {
-        document.getElementById("books-container").innerHTML = `<div class="empty-state">${I18N[state.lang].loadErr}</div>`;
+        document.getElementById("catalog-mount").innerHTML = `<div class="empty-state"><div class="empty-sym">!</div><div>${I18N[state.lang].loadErr}</div></div>`;
       }
     }
 

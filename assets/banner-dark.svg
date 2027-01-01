@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="math-textbooks-latex">
+  <defs>
+    <pattern id="grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e2530" stroke-width="0.7" />
+    </pattern>
+    <linearGradient id="fade-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f141c" stop-opacity="0.12" />
+      <stop offset="62%" stop-color="#0f141c" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0f141c" stop-opacity="0.24" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="220" rx="12" fill="#0f141c" stroke="#252e3d" stroke-width="1.2" />
+  <rect x="1" y="1" width="958" height="218" rx="11" fill="url(#grid-dark)" />
+  <rect x="1" y="1" width="958" height="218" rx="11" fill="url(#fade-dark)" />
+
+  <!-- Subtle left monograph spine bar -->
+  <rect x="0" y="0" width="6" height="220" rx="3" fill="#7aa7e0" />
+
+  <!-- Geometric complex plane & Cauchy contour diagram on the right -->
+  <g transform="translate(650, 14)" stroke="#7aa7e0" fill="none">
+    <line x1="16" y1="112" x2="274" y2="112" stroke-opacity="0.28" stroke-width="1.1" />
+    <line x1="138" y1="12" x2="138" y2="188" stroke-opacity="0.28" stroke-width="1.1" />
+    <path d="M 269 108 L 276 112 L 269 116" stroke-opacity="0.38" stroke-width="1.1" />
+    <path d="M 134 17 L 138 10 L 142 17" stroke-opacity="0.38" stroke-width="1.1" />
+    <text x="262" y="128" fill="#8b96a8" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12">Re z</text>
+    <text x="146" y="22" fill="#8b96a8" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12">Im z</text>
+
+    <circle cx="138" cy="112" r="56" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 4" />
+
+    <path d="M 78 124 C 66 72, 114 34, 174 44 C 228 53, 248 104, 224 146 C 202 184, 92 178, 78 124 Z"
+          stroke="#7aa7e0" stroke-opacity="0.78" stroke-width="1.6" fill="#7aa7e0" fill-opacity="0.07" />
+    <path d="M 183 41 L 194 49 L 181 52" stroke="#7aa7e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <circle cx="164" cy="96" r="3" fill="#e0a96d" stroke="none" />
+    <circle cx="164" cy="96" r="13" stroke="#e0a96d" stroke-opacity="0.52" stroke-width="1.1" stroke-dasharray="3 2.5" />
+    <text x="180" y="94" fill="#e0a96d" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12">z₀</text>
+
+    <circle cx="116" cy="134" r="2.6" fill="#7aa7e0" stroke="none" />
+    <text x="102" y="149" fill="#7aa7e0" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12">z₁</text>
+    <text x="231" y="76" fill="#7aa7e0" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14">γ</text>
+
+    <text x="26" y="178" fill="#9ca7b8" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" opacity="0.9">
+      ∮<tspan dy="3" font-size="9">γ</tspan><tspan dy="-3"> f(z) dz = 2πi ∑ Res(f, zₖ)</tspan>
+    </text>
+  </g>
+
+  <!-- Title & monograph metadata on the left -->
+  <g transform="translate(46, 52)">
+    <text x="0" y="0" fill="#8b96a8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" letter-spacing="1.6">
+      XELATEX VECTOR MONOGRAPHS · AI-ASSISTED TYPESETTING
+    </text>
+    <text x="0" y="46" fill="#eceae4" font-family="Georgia, 'Songti SC', 'Noto Serif SC', serif" font-size="34" font-weight="700" letter-spacing="-0.4">
+      math-textbooks-latex
+    </text>
+    <line x1="0" y1="64" x2="430" y2="64" stroke="#7aa7e0" stroke-opacity="0.32" stroke-width="1" />
+    <text x="0" y="92" fill="#d0d7e2" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15">
+      数学教材 LaTeX 矢量重排计划 · 清晰可检索 PDF 与完整可编译源码
+    </text>
+    <text x="0" y="118" fill="#8b96a8" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13.5">
+      Lightweight searchable vector PDFs &amp; structured TeX sources — non-commercial study archive.
+    </text>
+  </g>
+</svg>

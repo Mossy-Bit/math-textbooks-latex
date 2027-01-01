@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Sync README.md, README.en.md, and docs/books.json from books.json.
+"""Sync README.md, README.en.md, and docs/books.json from books.json,
+and generate standardized multi-line Git Tag annotation messages.
 
 Usage:
-  python scripts/sync_catalog.py          # Update generated sections and docs/books.json
-  python scripts/sync_catalog.py --check  # Verify everything is valid and in sync (CI)
+  python scripts/sync_catalog.py                       # Update READMEs & docs/books.json
+  python scripts/sync_catalog.py --check               # Validate repo & sync state (CI)
+  python scripts/sync_catalog.py --tag-message YYYY-MM-DD  # Print annotated Git Tag message
 """
 from __future__ import annotations
 
@@ -25,35 +27,31 @@ def quote_rel_path(rel: str) -> str:
     return "/".join(urllib.parse.quote(seg, safe="-_.~") for seg in rel.split("/"))
 
 
-def fmt_ratio(orig: float | None, typeset: float) -> str:
-    if orig is None or orig <= 0:
-        return "—"
-    pct = (1.0 - typeset / orig) * 100.0
-    return f"-{pct:.1f}%"
-
-
-def fmt_orig(orig: float | None) -> str:
-    if orig is None or orig <= 0:
-        return "—"
-    return f"{orig:.2f} MB"
-
-
 def validate_repo(data: dict) -> list[str]:
     errors: list[str] = []
 
-    # 1. Strictly ensure no scanned PDFs exist inside the repository
+    # 1. Strictly prevent original scans from entering repository
     for p in ROOT.rglob("*.pdf"):
         if "_原版扫描" in p.name or "（源）" in p.name:
             errors.append(f"Forbidden scanned PDF found in repo: {p.relative_to(ROOT)}")
 
-    # 2. Validate categories and books
-    cat_ids = {c["id"] for c in data.get("categories", [])}
+    # 2. Validate groups, categories, and books
+    group_ids = {g["id"] for g in data.get("groups", [])}
+    cat_ids = set()
+    for c in data.get("categories", []):
+        cat_ids.add(c["id"])
+        if c.get("group") not in group_ids:
+            errors.append(f"Category '{c['id']}' references unknown group '{c.get('group')}'")
+
     seen_ids: set[str] = set()
     for b in data.get("books", []):
         bid = b.get("id", "<missing>")
         if bid in seen_ids:
             errors.append(f"Duplicate book id: {bid}")
         seen_ids.add(bid)
+
+        if "original_size_mb" in b:
+            errors.append(f"Field 'original_size_mb' should not appear in books.json ({bid})")
 
         if b.get("category") not in cat_ids:
             errors.append(f"Unknown category '{b.get('category')}' for book '{bid}'")
@@ -99,26 +97,21 @@ def render_stats(data: dict, lang: str) -> str:
     total_typeset = sum(b["typeset_size_mb"] for b in books)
     total_source = sum(b["source_size_mb"] for b in books)
 
-    with_scan = [b for b in books if b.get("original_size_mb")]
-    scan_sum = sum(b["original_size_mb"] for b in with_scan)
-    scan_typeset_sum = sum(b["typeset_size_mb"] for b in with_scan)
-    avg_save = (1.0 - scan_typeset_sum / scan_sum) * 100.0 if scan_sum > 0 else 0.0
-
     if lang == "zh":
         return (
             "| 统计项 | 当前数据 |\n"
             "| :--- | :--- |\n"
-            f"| 已收录教材 | **{total_books} 本**（覆盖 **{total_cats}** 个数学方向，累计 **{total_pages:,} 页**） |\n"
-            f"| 成品 PDF 总计 | **{total_typeset:.2f} MB**（源码包合计 **{total_source:.2f} MB**） |\n"
-            f"| 扫描件对比瘦身（{len(with_scan)} 本有对照） | 原扫描 **{scan_sum:.2f} MB** → 矢量重排 **{scan_typeset_sum:.2f} MB**（平均缩小 **{avg_save:.1f}%**） |\n"
-            f"| 最近更新时间 | `{data['updated_at']}` |"
+            f"| 已收录书目 | **{total_books} 本**（覆盖 **{total_cats}** 个数学方向，累计 **{total_pages:,} 页**） |\n"
+            f"| 成品 PDF 总计 | **{total_typeset:.2f} MB** |\n"
+            f"| LaTeX 源码包总计 | **{total_source:.2f} MB** |\n"
+            f"| 最近更新日期 | `{data['updated_at']}` |"
         )
     return (
         "| Metric | Current Value |\n"
         "| :--- | :--- |\n"
-        f"| Textbooks Indexed | **{total_books} books** across **{total_cats}** disciplines (**{total_pages:,} pages** total) |\n"
-        f"| Total Typeset PDF Size | **{total_typeset:.2f} MB** (LaTeX source archives: **{total_source:.2f} MB**) |\n"
-        f"| Size Reduction ({len(with_scan)} books with scan baseline) | Scans **{scan_sum:.2f} MB** → Vector LaTeX **{scan_typeset_sum:.2f} MB** (**-{avg_save:.1f}%**) |\n"
+        f"| Indexed Titles | **{total_books} books** across **{total_cats}** sub-disciplines (**{total_pages:,} pages**) |\n"
+        f"| Total PDF Size | **{total_typeset:.2f} MB** |\n"
+        f"| Total LaTeX Source Archives | **{total_source:.2f} MB** |\n"
         f"| Last Updated | `{data['updated_at']}` |"
     )
 
@@ -131,78 +124,110 @@ def render_recent(data: dict, lang: str) -> str:
     lines: list[str] = []
     for dt in sorted(by_date.keys(), reverse=True)[:5]:
         items = by_date[dt]
+        tag_name = f"v{dt.replace('-', '.')}"
         if lang == "zh":
-            lines.append(f"- **`{dt}`**（新增 {len(items)} 本）")
+            lines.append(f"- **`{dt}`** · Tag [`{tag_name}`](https://github.com/{data['repository']}/tags)（新增 {len(items)} 本）")
             for b in items:
                 cat_label = cat_map[b["category"]]["name_zh"]
                 ed = f"（{b['edition']}）" if b.get("edition") and f"（{b['edition']}）" not in b["title"] else ""
-                cmp = (
-                    f"{b['original_size_mb']:.2f} MB → **{b['typeset_size_mb']:.2f} MB**（{fmt_ratio(b['original_size_mb'], b['typeset_size_mb'])}）"
-                    if b.get("original_size_mb")
-                    else f"**{b['typeset_size_mb']:.2f} MB**"
+                lines.append(
+                    f"  - `[{cat_label}]` 《{b['title']}》{ed} — {b['author']}（{b['pages']} 页 · PDF {b['typeset_size_mb']:.2f} MB · 源码 {b['source_size_mb']:.2f} MB）"
                 )
-                lines.append(f"  - `[{cat_label}]` 《{b['title']}》{ed} — {b['author']}（{b['pages']} 页｜{cmp}）")
         else:
-            lines.append(f"- **`{dt}`** ({len(items)} added)")
+            lines.append(f"- **`{dt}`** · Tag [`{tag_name}`](https://github.com/{data['repository']}/tags) ({len(items)} added)")
             for b in items:
                 cat_label = cat_map[b["category"]]["name_en"]
                 ed = f" ({b['edition_en']})" if b.get("edition_en") else ""
-                cmp = (
-                    f"{b['original_size_mb']:.2f} MB → **{b['typeset_size_mb']:.2f} MB** ({fmt_ratio(b['original_size_mb'], b['typeset_size_mb'])})"
-                    if b.get("original_size_mb")
-                    else f"**{b['typeset_size_mb']:.2f} MB**"
+                lines.append(
+                    f"  - `[{cat_label}]` **{b['title_en']}**{ed} (*{b['title']}*) — {b['author_en']} ({b['pages']} pp. · PDF {b['typeset_size_mb']:.2f} MB · TeX {b['source_size_mb']:.2f} MB)"
                 )
-                lines.append(f"  - `[{cat_label}]` **{b['title_en']}**{ed} (*{b['title']}*) — {b['author_en']} ({b['pages']} pp. | {cmp})")
     return "\n".join(lines)
 
 
 def render_catalog(data: dict, lang: str) -> str:
     repo = data["repository"]
     branch = data["default_branch"]
+    groups = sorted(data["groups"], key=lambda g: g.get("order", 99))
     cats = sorted(data["categories"], key=lambda c: c.get("order", 99))
     sections: list[str] = []
 
-    for cat in cats:
-        cat_books = [b for b in data["books"] if b["category"] == cat["id"]]
-        if not cat_books:
+    for grp in groups:
+        grp_cats = [c for c in cats if c["group"] == grp["id"]]
+        populated = [c for c in grp_cats if any(b["category"] == c["id"] for b in data["books"])]
+        if not populated:
             continue
+
         if lang == "zh":
-            sections.append(f"### {cat['name_zh']}（`books/{cat['id']}/`）\n")
-            sections.append("| 书名与版次 | 作者 | 出版社 | 页数 | 原扫描 | 重排成品 | 瘦身 | 收录日期 | 成品 / 源码 |")
-            sections.append("| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :--- |")
-            for b in cat_books:
-                pdf_url = f"./{quote_rel_path(b['pdf_path'])}"
-                pdf_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['pdf_path'])}"
-                src_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['source_path'])}"
-                title_col = f"**{b['title']}**" + (f"（{b['edition']}）" if b.get("edition") and f"（{b['edition']}）" not in b["title"] else "")
-                pub_col = f"{b['publisher']} ({b['publish_year']})"
-                links = f"[预览 PDF]({pdf_url}) · [下载 PDF]({pdf_raw}) · [源码 ZIP]({src_raw}) ({b['source_size_mb']:.2f} MB)"
-                sections.append(
-                    f"| {title_col} | {b['author']} | {pub_col} | {b['pages']} | "
-                    f"{fmt_orig(b.get('original_size_mb'))} | **{b['typeset_size_mb']:.2f} MB** | "
-                    f"{fmt_ratio(b.get('original_size_mb'), b['typeset_size_mb'])} | `{b['added_at']}` | {links} |"
-                )
-            sections.append("")
+            sections.append(f"### {grp['symbol']} {grp['name_zh']} / {grp['name_en']}\n")
         else:
-            sections.append(f"### {cat['name_en']} (`books/{cat['id']}/`)\n")
-            sections.append("| Title & Edition | Author | Publisher | Pages | Scan | LaTeX PDF | Saved | Added | Downloads |")
-            sections.append("| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :--- |")
-            for b in cat_books:
-                pdf_url = f"./{quote_rel_path(b['pdf_path'])}"
-                pdf_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['pdf_path'])}"
-                src_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['source_path'])}"
-                ed = f" ({b['edition_en']})" if b.get("edition_en") else ""
-                title_col = f"**{b['title_en']}**{ed}<br/><sub>{b['title']}</sub>"
-                pub_col = f"{b['publisher_en']} ({b['publish_year']})"
-                links = f"[Preview]({pdf_url}) · [PDF]({pdf_raw}) · [Source ZIP]({src_raw}) ({b['source_size_mb']:.2f} MB)"
-                sections.append(
-                    f"| {title_col} | {b['author_en']} | {pub_col} | {b['pages']} | "
-                    f"{fmt_orig(b.get('original_size_mb'))} | **{b['typeset_size_mb']:.2f} MB** | "
-                    f"{fmt_ratio(b.get('original_size_mb'), b['typeset_size_mb'])} | `{b['added_at']}` | {links} |"
-                )
-            sections.append("")
+            sections.append(f"### {grp['symbol']} {grp['name_en']}\n")
+
+        for cat in populated:
+            cat_books = [b for b in data["books"] if b["category"] == cat["id"]]
+            if lang == "zh":
+                sections.append(f"#### {cat['name_zh']}（`books/{cat['id']}/`）\n")
+                sections.append("| 书名与版次 | 作者 | 出版社 | 页数 | PDF 体积 | 源码体积 | 收录日期 | 获取 |")
+                sections.append("| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |")
+                for b in cat_books:
+                    pdf_url = f"./{quote_rel_path(b['pdf_path'])}"
+                    pdf_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['pdf_path'])}"
+                    src_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['source_path'])}"
+                    ed = f"（{b['edition']}）" if b.get("edition") and f"（{b['edition']}）" not in b["title"] else ""
+                    title_col = f"**{b['title']}**{ed}"
+                    pub_col = f"{b['publisher']} ({b['publish_year']})"
+                    links = f"[预览]({pdf_url}) · [PDF]({pdf_raw}) · [源码]({src_raw})"
+                    sections.append(
+                        f"| {title_col} | {b['author']} | {pub_col} | {b['pages']} | "
+                        f"{b['typeset_size_mb']:.2f} MB | {b['source_size_mb']:.2f} MB | `{b['added_at']}` | {links} |"
+                    )
+                sections.append("")
+            else:
+                sections.append(f"#### {cat['name_en']} (`books/{cat['id']}/`)\n")
+                sections.append("| Title & Edition | Author | Publisher | Pages | PDF | TeX Source | Added | Files |")
+                sections.append("| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |")
+                for b in cat_books:
+                    pdf_url = f"./{quote_rel_path(b['pdf_path'])}"
+                    pdf_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['pdf_path'])}"
+                    src_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['source_path'])}"
+                    ed = f" ({b['edition_en']})" if b.get("edition_en") else ""
+                    title_col = f"**{b['title_en']}**{ed}<br/><sub>{b['title']}</sub>"
+                    pub_col = f"{b['publisher_en']} ({b['publish_year']})"
+                    links = f"[Preview]({pdf_url}) · [PDF]({pdf_raw}) · [TeX]({src_raw})"
+                    sections.append(
+                        f"| {title_col} | {b['author_en']} | {pub_col} | {b['pages']} | "
+                        f"{b['typeset_size_mb']:.2f} MB | {b['source_size_mb']:.2f} MB | `{b['added_at']}` | {links} |"
+                    )
+                sections.append("")
 
     return "\n".join(sections).rstrip()
+
+
+def render_tag_message(data: dict, target_date: str) -> str:
+    cat_map = {c["id"]: c for c in data["categories"]}
+    added = [b for b in data["books"] if b["added_at"] == target_date]
+    updated = [b for b in data["books"] if b["updated_at"] == target_date and b["added_at"] != target_date]
+    lines = [
+        f"{target_date} 收录更新（新增 {len(added)} 本" + (f"，修订 {len(updated)} 本" if updated else "") + f"） / Update {target_date}",
+        "",
+    ]
+    if added:
+        lines.append("新增书目 / Added:")
+        for b in added:
+            c = cat_map[b["category"]]["name_zh"]
+            ed = f"（{b['edition']}）" if b.get("edition") and f"（{b['edition']}）" not in b["title"] else ""
+            lines.append(
+                f"- [{c}] 《{b['title']}》{ed} — {b['author']}（{b['pages']} 页 · PDF {b['typeset_size_mb']:.2f} MB · 源码 {b['source_size_mb']:.2f} MB）"
+            )
+        lines.append("")
+    if updated:
+        lines.append("修订更新 / Updated:")
+        for b in updated:
+            c = cat_map[b["category"]]["name_zh"]
+            ed = f"（{b['edition']}）" if b.get("edition") and f"（{b['edition']}）" not in b["title"] else ""
+            lines.append(f"- [{c}] 《{b['title']}》{ed} — {b['author']}")
+        lines.append("")
+    lines.append(f"完整记录见 CHANGELOG.md / Full log in CHANGELOG.md")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def replace_block(content: str, marker: str, body: str) -> str:
@@ -228,9 +253,15 @@ def build_readme(path: Path, data: dict, lang: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="Validate without modifying files")
+    parser.add_argument("--tag-message", metavar="YYYY-MM-DD", help="Print standardized annotated tag message for a date")
     args = parser.parse_args()
 
     data = json.loads(BOOKS_JSON.read_text(encoding="utf-8"))
+
+    if args.tag_message:
+        sys.stdout.buffer.write(render_tag_message(data, args.tag_message).encode("utf-8"))
+        return 0
+
     errors = validate_repo(data)
     if errors:
         print("VALIDATION FAILED:", file=sys.stderr)
