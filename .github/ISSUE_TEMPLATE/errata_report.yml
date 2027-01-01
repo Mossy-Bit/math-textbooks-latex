@@ -1,0 +1,25 @@
+name: Errata Report / 排版与公式勘误
+description: Report a formula typo, OCR mismatch, or layout issue / 反馈公式笔误、识别误差或排版问题
+labels: ["errata"]
+body:
+  - type: input
+    id: book
+    attributes:
+      label: Book Name / 书名
+      placeholder: "e.g. 复变函数论（第5版）-钟玉泉"
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page Number / 页码（PDF物理页或印刷页码）
+      placeholder: "e.g. PDF p.128 / 印刷页 120"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Issue & Correction / 问题描述与正确写法
+      description: Describe the typo or paste the corrected LaTeX snippet. / 请说明错误之处，如方便可附上正确公式或截图。
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+name: Rights-Holder Takedown Request / 版权方下架申请
+description: Request immediate removal of copyrighted textbook files / 版权方（原作者或出版社）申请移除指定文件
+labels: ["takedown"]
+body:
+  - type: input
+    id: claimant
+    attributes:
+      label: Rights Holder / 权利人或出版社名称
+      description: Name of the original author, editor, or publisher. / 请填写原作者或原出版社名称。
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target Book / File Path / 涉及书目或文件路径
+      placeholder: "e.g. books/complex-analysis/..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Verification & Contact / 权属说明与联系方式
+      description: We will permanently remove the requested files within 24–48 hours upon verification. / 核实后将在 24～48 小时内无条件彻底删除相关文件。
+    validations:
+      required: true

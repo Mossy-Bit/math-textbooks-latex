@@ -1,0 +1,22 @@
+# Strictly prevent original scanned PDFs or LaTeX build artifacts from entering Git
+*_原版扫描.pdf
+*（源）.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.xdv
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+tmp/
+scratch/

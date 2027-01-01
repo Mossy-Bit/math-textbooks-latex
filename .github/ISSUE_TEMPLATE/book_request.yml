@@ -1,0 +1,23 @@
+name: Book Suggestion / 教材重排建议
+description: Suggest a classic math textbook for future LaTeX typesetting / 推荐后续纳入计划的数学教材
+labels: ["enhancement"]
+body:
+  - type: input
+    id: book
+    attributes:
+      label: Textbook Title, Edition & Author / 书名、版次与作者
+      placeholder: "e.g. 实变函数论（第3版）-周民强"
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Discipline / 所属数学学科
+      placeholder: "e.g. 实变函数与泛函分析 / 线性代数 / 概率论"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Notes / 补充说明
+      description: Optional notes on edition or why it would benefit from LaTeX vector typesetting. / 可补充版次信息或推荐理由。

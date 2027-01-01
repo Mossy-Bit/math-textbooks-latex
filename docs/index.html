@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>math-textbooks-latex · AI + LaTeX 数学教材重排检索</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-2: #f1f3f7;
+      --text: #151922;
+      --muted: #5a6475;
+      --border: #e2e6ee;
+      --accent: #2563eb;
+      --accent-soft: #eff4ff;
+      --accent-hover: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --accent-hover: #79b8ff;
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --amber: #f2cc60;
+      --amber-bg: rgba(210, 153, 34, 0.12);
+      --amber-border: rgba(210, 153, 34, 0.35);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-ai {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      vertical-align: middle;
+    }
+    .brand p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 700px; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); text-decoration: none; }
+    .disclaimer-bar {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      margin-bottom: 20px;
+    }
+    .disclaimer-bar strong { font-weight: 700; }
+    .disclaimer-bar a { color: inherit; text-decoration: underline; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.3rem; font-weight: 700; }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-wrap { position: relative; flex: 1 1 280px; }
+    .search-wrap input {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+    }
+    .sort-select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .result-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .book-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cat-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .date-tag { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .book-title { margin: 0; font-size: 1.12rem; line-height: 1.35; }
+    .book-subtitle { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .meta-list {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+    .size-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+    }
+    .size-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .save-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .bar-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+    }
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.73rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tag-chip:hover { color: var(--accent); }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none !important;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>
+          <span>math-textbooks-latex</span>
+          <span class="badge-ai" id="badge-ai">AI + XeLaTeX</span>
+        </h1>
+        <p id="subtitle"></p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-ghost" id="btn-lang" type="button">中 / EN</button>
+        <button class="btn-ghost" id="btn-theme" type="button">🌓</button>
+        <a class="btn-ghost" id="link-repo" href="https://github.com/Mossy-Bit/math-textbooks-latex" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <div class="disclaimer-bar" id="disclaimer-bar"></div>
+
+    <section class="stats-grid" id="stats-grid"></section>
+
+    <section class="controls">
+      <div class="search-row">
+        <div class="search-wrap">
+          <input id="search-input" type="search" autocomplete="off" />
+          <button class="clear-btn" id="clear-btn" type="button" aria-label="Clear">✕</button>
+        </div>
+        <select class="sort-select" id="sort-select"></select>
+      </div>
+      <div class="filter-row" id="category-pills"></div>
+    </section>
+
+    <div class="result-meta">
+      <span id="result-count"></span>
+      <span id="updated-at"></span>
+    </div>
+
+    <main id="books-container"></main>
+
+    <footer id="footer-text"></footer>
+  </div>
+
+  <script>
+    const I18N = {
+      zh: {
+        subtitle: "AI 辅助数学教材 XeLaTeX 矢量重排计划 — 告别百兆模糊扫描件，获取 1~3 MB 无限清晰矢量 PDF 与完整可编译源码。",
+        disclaimer: "<strong>版权免责声明：</strong>全部教材原著版权归原作者与原出版社所有，本仓库维护者不主张原书版权。本项目仅为非商业性质的 AI + LaTeX 排版学习实验，严禁商用，请支持正版图书。版权方如需下架请查看 <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>DISCLAIMER.md</a>。",
+        statBooks: "已收录教材",
+        statPages: "累计矢量页数",
+        statTypeset: "成品 PDF 总计",
+        statSavings: "对比扫描件平均瘦身",
+        searchPlaceholder: "搜索书名（中/英）、作者、出版社、ISBN 或学科关键词（按 / 聚焦）…",
+        sortNewest: "按收录日期（最新优先）",
+        sortSaved: "按体积瘦身比例（高→低）",
+        sortSmallest: "按成品体积（小→大）",
+        sortTitle: "按书名排序",
+        allCategories: "全部学科",
+        resultCount: (shown, total) => `当前显示 ${shown} / ${total} 本教材`,
+        updatedAt: (d) => `目录更新于 ${d}`,
+        pagesUnit: (p) => `${p} 页`,
+        scanVsTypeset: (orig, cur) => `原扫描 ${orig.toFixed(2)} MB → 重排 <strong>${cur.toFixed(2)} MB</strong>`,
+        typesetOnly: (cur) => `矢量重排 <strong>${cur.toFixed(2)} MB</strong>（原扫描：—）`,
+        sourceLabel: (s) => `源码 ZIP ${s.toFixed(2)} MB`,
+        btnPreview: "在线预览 PDF",
+        btnDownloadPdf: "下载 PDF",
+        btnDownloadSrc: "下载源码 ZIP",
+        btnErrata: "反馈勘误",
+        emptyMsg: "没有找到匹配的教材，试试缩短关键词或切换学科筛选。",
+        loadErr: "加载 books.json 失败，请通过 HTTP / GitHub Pages 访问或查看仓库 README.md。",
+        footer: "数据驱动自 books.json · 更新记录见 <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/CHANGELOG.md' target='_blank' rel='noopener'>CHANGELOG.md</a> · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>版权与免责声明</a>",
+      },
+      en: {
+        subtitle: "AI-assisted XeLaTeX vector typesetting archive for math textbooks — crisp 1–3 MB searchable PDFs & full compilable LaTeX sources.",
+        disclaimer: "<strong>Copyright &amp; Disclaimer:</strong> All original book copyrights belong exclusively to their original authors and publishers; the maintainer claims zero ownership over textbook content. Non-commercial AI + LaTeX study experiment only — please support official editions. Rights-holder takedown info in <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>DISCLAIMER.md</a>.",
+        statBooks: "Textbooks",
+        statPages: "Vector Pages",
+        statTypeset: "Total PDF Size",
+        statSavings: "Avg. Reduction vs. Scans",
+        searchPlaceholder: "Search title (ZH/EN), author, publisher, ISBN, or tag (press / to focus)…",
+        sortNewest: "Newest Added",
+        sortSaved: "Highest Size Reduction",
+        sortSmallest: "Smallest PDF First",
+        sortTitle: "Title A–Z",
+        allCategories: "All Disciplines",
+        resultCount: (shown, total) => `Showing ${shown} of ${total} textbooks`,
+        updatedAt: (d) => `Catalog updated ${d}`,
+        pagesUnit: (p) => `${p} pp.`,
+        scanVsTypeset: (orig, cur) => `Scan ${orig.toFixed(2)} MB → LaTeX <strong>${cur.toFixed(2)} MB</strong>`,
+        typesetOnly: (cur) => `LaTeX PDF <strong>${cur.toFixed(2)} MB</strong> (Scan: —)`,
+        sourceLabel: (s) => `Source ZIP ${s.toFixed(2)} MB`,
+        btnPreview: "Preview PDF",
+        btnDownloadPdf: "Download PDF",
+        btnDownloadSrc: "Source ZIP",
+        btnErrata: "Errata",
+        emptyMsg: "No matching textbooks found. Try another keyword or switch discipline filters.",
+        loadErr: "Failed to load books.json. Please view via GitHub Pages or inspect README.en.md directly.",
+        footer: "Powered by books.json · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/CHANGELOG.md' target='_blank' rel='noopener'>CHANGELOG.md</a> · <a href='https://github.com/Mossy-Bit/math-textbooks-latex/blob/main/DISCLAIMER.md' target='_blank' rel='noopener'>Copyright &amp; Disclaimer</a>",
+      },
+    };
+
+    const state = {
+      lang: localStorage.getItem("mtl_lang") || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"),
+      theme: localStorage.getItem("mtl_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      category: "all",
+      query: "",
+      sort: "newest",
+      data: null,
+    };
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function encodePath(p) {
+      return p.split("/").map((seg) => encodeURIComponent(seg)).join("/");
+    }
+
+    function savedPct(b) {
+      if (!b.original_size_mb || b.original_size_mb <= 0) return -1;
+      return (1 - b.typeset_size_mb / b.original_size_mb) * 100;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderStaticUI() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("disclaimer-bar").innerHTML = t.disclaimer;
+      document.getElementById("search-input").placeholder = t.searchPlaceholder;
+      document.getElementById("footer-text").innerHTML = t.footer;
+      document.getElementById("btn-lang").textContent = state.lang === "zh" ? "English" : "简体中文";
+
+      const sortEl = document.getElementById("sort-select");
+      sortEl.innerHTML = [
+        ["newest", t.sortNewest],
+        ["saved", t.sortSaved],
+        ["smallest", t.sortSmallest],
+        ["title", t.sortTitle],
+      ].map(([v, label]) => `<option value="${v}" ${state.sort === v ? "selected" : ""}>${label}</option>`).join("");
+    }
+
+    function renderStats() {
+      if (!state.data) return;
+      const t = I18N[state.lang];
+      const books = state.data.books;
+      const totalPages = books.reduce((a, b) => a + b.pages, 0);
+      const totalTypeset = books.reduce((a, b) => a + b.typeset_size_mb, 0);
+      const withScan = books.filter((b) => b.original_size_mb && b.original_size_mb > 0);
+      const scanSum = withScan.reduce((a, b) => a + b.original_size_mb, 0);
+      const scanTypesetSum = withScan.reduce((a, b) => a + b.typeset_size_mb, 0);
+      const avgSave = scanSum > 0 ? "-" + ((1 - scanTypesetSum / scanSum) * 100).toFixed(1) + "%" : "—";
+
+      document.getElementById("stats-grid").innerHTML = `
+        <div class="stat-card"><div class="stat-label">${t.statBooks}</div><div class="stat-value">${books.length}</div></div>
+        <div class="stat-card"><div class="stat-label">${t.statPages}</div><div class="stat-value">${totalPages.toLocaleString()}</div></div>
+        <div class="stat-card"><div class="stat-label">${t.statTypeset}</div><div class="stat-value">${totalTypeset.toFixed(2)} MB</div></div>
+        <div class="stat-card"><div class="stat-label">${t.statSavings}</div><div class="stat-value" style="color:var(--green)">${avgSave}</div></div>
+      `;
+      document.getElementById("updated-at").textContent = t.updatedAt(state.data.updated_at);
+    }
+
+    function renderCategories() {
+      if (!state.data) return;
+      const t = I18N[state.lang];
+      const counts = {};
+      for (const b of state.data.books) counts[b.category] = (counts[b.category] || 0) + 1;
+      const cats = [...state.data.categories].sort((a, b) => (a.order || 99) - (b.order || 99));
+      const pills = [
+        `<button class="pill ${state.category === "all" ? "active" : ""}" data-cat="all">${t.allCategories} (${state.data.books.length})</button>`,
+        ...cats.map((c) => {
+          const label = state.lang === "zh" ? c.name_zh : c.name_en;
+          return `<button class="pill ${state.category === c.id ? "active" : ""}" data-cat="${c.id}">${escapeHtml(label)} (${counts[c.id] || 0})</button>`;
+        }),
+      ];
+      const el = document.getElementById("category-pills");
+      el.innerHTML = pills.join("");
+      el.querySelectorAll(".pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderBooks();
+        });
+      });
+    }
+
+    function matchesQuery(b, q) {
+      if (!q) return true;
+      const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const haystack = [
+        b.std_name, b.title, b.title_en, b.edition, b.edition_en,
+        b.author, b.author_en, b.publisher, b.publisher_en, b.isbn,
+        b.category, ...(b.tags || []),
+      ].join(" ").toLowerCase();
+      return tokens.every((tok) => haystack.includes(tok));
+    }
+
+    function renderBooks() {
+      if (!state.data) return;
+      const t = I18N[state.lang];
+      const repo = state.data.repository;
+      const branch = state.data.default_branch;
+      const catMap = Object.fromEntries(state.data.categories.map((c) => [c.id, c]));
+
+      let list = state.data.books.filter(
+        (b) => (state.category === "all" || b.category === state.category) && matchesQuery(b, state.query)
+      );
+
+      list.sort((a, b) => {
+        if (state.sort === "newest") return b.added_at.localeCompare(a.added_at) || a.std_name.localeCompare(b.std_name);
+        if (state.sort === "saved") return savedPct(b) - savedPct(a);
+        if (state.sort === "smallest") return a.typeset_size_mb - b.typeset_size_mb;
+        const ka = state.lang === "zh" ? a.title : a.title_en;
+        const kb = state.lang === "zh" ? b.title : b.title_en;
+        return ka.localeCompare(kb);
+      });
+
+      document.getElementById("result-count").textContent = t.resultCount(list.length, state.data.books.length);
+      const container = document.getElementById("books-container");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">${t.emptyMsg}</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="books-grid">${list.map((b) => {
+        const cat = catMap[b.category];
+        const catName = cat ? (state.lang === "zh" ? cat.name_zh : cat.name_en) : b.category;
+        const titleMain = state.lang === "zh"
+          ? `${b.title}${b.edition && !b.title.includes(b.edition) ? `（${b.edition}）` : ""}`
+          : `${b.title_en}${b.edition_en ? ` (${b.edition_en})` : ""}`;
+        const titleSub = state.lang === "zh" ? b.title_en : b.std_name;
+        const author = state.lang === "zh" ? b.author : b.author_en;
+        const publisher = state.lang === "zh" ? b.publisher : b.publisher_en;
+        const pct = savedPct(b);
+        const barRatio = pct >= 0 ? Math.max(3, Math.min(100, (b.typeset_size_mb / b.original_size_mb) * 100)) : 0;
+
+        const pdfPreview = `https://github.com/${repo}/blob/${branch}/${encodePath(b.pdf_path)}`;
+        const pdfRaw = `https://github.com/${repo}/raw/${branch}/${encodePath(b.pdf_path)}`;
+        const srcRaw = `https://github.com/${repo}/raw/${branch}/${encodePath(b.source_path)}`;
+        const errataUrl = `https://github.com/${repo}/issues/new?template=errata_report.yml&title=${encodeURIComponent("[Errata] " + b.std_name)}`;
+
+        return `
+          <article class="book-card">
+            <div class="card-top">
+              <span class="cat-tag">${escapeHtml(catName)}</span>
+              <span class="date-tag">${escapeHtml(b.added_at)}</span>
+            </div>
+            <div>
+              <h2 class="book-title">${escapeHtml(titleMain)}</h2>
+              <div class="book-subtitle">${escapeHtml(titleSub)}</div>
+            </div>
+            <div class="meta-list">
+              <span>👤 ${escapeHtml(author)}</span>
+              <span>🏛️ ${escapeHtml(publisher)} (${b.publish_year})</span>
+              <span>📄 ${t.pagesUnit(b.pages)}</span>
+              <span>🔖 ${escapeHtml(b.isbn)}</span>
+            </div>
+            <div class="size-box">
+              <div class="size-row">
+                <span>${pct >= 0 ? t.scanVsTypeset(b.original_size_mb, b.typeset_size_mb) : t.typesetOnly(b.typeset_size_mb)}</span>
+                ${pct >= 0 ? `<span class="save-pill">-${pct.toFixed(1)}%</span>` : ""}
+              </div>
+              ${pct >= 0 ? `<div class="bar-track" title="LaTeX / Scan"><div class="bar-fill" style="width:${barRatio.toFixed(1)}%"></div></div>` : ""}
+              <div style="margin-top:6px;color:var(--muted);font-size:0.78rem;">${t.sourceLabel(b.source_size_mb)} · ${escapeHtml(b.engine)}</div>
+            </div>
+            <div class="tags-wrap">
+              ${(b.tags || []).slice(0, 5).map((tag) => `<span class="tag-chip" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <a class="btn-primary" href="${pdfPreview}" target="_blank" rel="noopener">${t.btnPreview}</a>
+              <a class="btn-secondary" href="${pdfRaw}" target="_blank" rel="noopener">⬇ ${t.btnDownloadPdf}</a>
+              <a class="btn-secondary" href="${srcRaw}" target="_blank" rel="noopener">📦 ${t.btnDownloadSrc}</a>
+              <a class="btn-secondary" href="${errataUrl}" target="_blank" rel="noopener">✏️ ${t.btnErrata}</a>
+            </div>
+          </article>
+        `;
+      }).join("")}</div>`;
+
+      container.querySelectorAll(".tag-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const input = document.getElementById("search-input");
+          state.query = chip.dataset.tag;
+          input.value = state.query;
+          document.getElementById("clear-btn").style.display = "block";
+          renderBooks();
+        });
+      });
+    }
+
+    async function init() {
+      applyTheme();
+      renderStaticUI();
+
+      document.getElementById("btn-lang").addEventListener("click", () => {
+        state.lang = state.lang === "zh" ? "en" : "zh";
+        localStorage.setItem("mtl_lang", state.lang);
+        renderStaticUI();
+        renderStats();
+        renderCategories();
+        renderBooks();
+      });
+
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("mtl_theme", state.theme);
+        applyTheme();
+      });
+
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-btn");
+      searchInput.addEventListener("input", (e) => {
+        state.query = e.target.value.trim();
+        clearBtn.style.display = state.query ? "block" : "none";
+        renderBooks();
+      });
+      clearBtn.addEventListener("click", () => {
+        state.query = "";
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchInput.focus();
+        renderBooks();
+      });
+
+      document.getElementById("sort-select").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderBooks();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      try {
+        const res = await fetch("./books.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(res.statusText);
+        state.data = await res.json();
+        renderStats();
+        renderCategories();
+        renderBooks();
+      } catch {
+        document.getElementById("books-container").innerHTML = `<div class="empty-state">${I18N[state.lang].loadErr}</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
