@@ -1034,6 +1034,7 @@
         btnPdf: "下载 PDF",
         btnSource: "源码 ZIP",
         btnErrata: "勘误",
+        btnErrataTitle: "仅反馈 AI 识别或 LaTeX 转换与原书不符的误差（原书本身错误不管）",
         tblTitle: "书名与版次",
         tblCat: "学科方向",
         tblAuthor: "作者",
@@ -1076,6 +1077,7 @@
         btnPdf: "PDF",
         btnSource: "TeX ZIP",
         btnErrata: "Errata",
+        btnErrataTitle: "Report OCR/conversion discrepancies vs. original book only (original book errata are out of scope)",
         tblTitle: "Title & Edition",
         tblCat: "Discipline",
         tblAuthor: "Author",
@@ -1478,7 +1480,7 @@
               <a class="act-primary" href="${u.preview}" target="_blank" rel="noopener">${ICONS.preview}<span>${t.btnPreview}</span></a>
               <a class="act-btn" href="${u.pdf}" target="_blank" rel="noopener">${ICONS.download}<span>${t.btnPdf}</span></a>
               <a class="act-btn" href="${u.src}" target="_blank" rel="noopener">${ICONS.tex}<span>${t.btnSource}</span></a>
-              <a class="act-errata" href="${u.errata}" target="_blank" rel="noopener">${ICONS.errata}<span>${t.btnErrata}</span></a>
+              <a class="act-errata" href="${u.errata}" title="${esc(t.btnErrataTitle)}" target="_blank" rel="noopener">${ICONS.errata}<span>${t.btnErrata}</span></a>
             </div>
           </article>
         `;

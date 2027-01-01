@@ -138,6 +138,6 @@ Standard workflow for adding or revising titles:
 3. Run `python scripts/sync_catalog.py` to refresh `README.md`, `README.en.md`, and `docs/books.json`, and update [CHANGELOG.md](./CHANGELOG.md).
 4. Generate the standardized multi-line tag note via `python scripts/sync_catalog.py --tag-message YYYY-MM-DD`, attach an annotated date **Git Tag** (`vYYYY.MM.DD`, without separate GitHub Releases), and push so the [Tags page](https://github.com/Mossy-Bit/math-textbooks-latex/tags) displays a complete structured record for every batch.
 
-If you encounter a formula typo or layout error, please submit an [Errata Report](https://github.com/Mossy-Bit/math-textbooks-latex/issues/new?template=errata_report.yml).
+If you notice an **OCR/transcription or LaTeX conversion error** (where the re-typeset PDF differs from the original printed book), please submit an [Errata Report](https://github.com/Mossy-Bit/math-textbooks-latex/issues/new?template=errata_report.yml). **Errors present in the original published book itself are out of scope** and are intentionally preserved verbatim.
 
 <p align="right">∎</p>

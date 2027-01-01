@@ -1,7 +1,15 @@
-name: Errata Report / 排版与公式勘误
-description: Report a formula typo, OCR mismatch, or layout issue / 反馈公式笔误、识别误差或排版问题
+name: Errata Report / 识别与转换勘误
+description: Report OCR/transcription or LaTeX conversion discrepancies only (original book errata are not modified) / 仅反馈 AI 识别与 LaTeX 转换引入的误差（原书本身错误不管）
 labels: ["errata"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        > **受理范围说明 / Scope Notice**
+        > 本模板**仅受理 AI 识别与 LaTeX 转换/重排过程中引入的误差**（即重排 PDF 与原版教材不一致之处，如符号误识、漏字、公式/插图/页码错位）。
+        > **原书本身存在的印刷笔误、推导错误或学术勘误不在本项目处理范围内**（本项目以忠实还原原书内容为准）。
+        >
+        > This form covers **transcription and LaTeX typesetting discrepancies only** (where the re-typeset PDF differs from the original printed book). **Errors present in the original published book itself are out of scope** and will not be altered.
   - type: input
     id: book
     attributes:
@@ -12,14 +20,21 @@ body:
   - type: input
     id: page
     attributes:
-      label: Page Number / 页码（PDF物理页或印刷页码）
+      label: Page Number / 页码（PDF 物理页或原书印刷页码）
       placeholder: "e.g. PDF p.128 / 印刷页 120"
     validations:
       required: true
   - type: textarea
     id: detail
     attributes:
-      label: Issue & Correction / 问题描述与正确写法
-      description: Describe the typo or paste the corrected LaTeX snippet. / 请说明错误之处，如方便可附上正确公式或截图。
+      label: Discrepancy vs. Original Book / 与原书不一致之处及正确写法
+      description: Describe what the original book prints vs. what our LaTeX PDF renders (corrected LaTeX snippet welcome). / 请说明原书原文与当前重排版的差异，方便的话可附正确 LaTeX 代码。
     validations:
       required: true
+  - type: checkboxes
+    id: scope_confirm
+    attributes:
+      label: Scope Confirmation / 范围确认
+      options:
+        - label: I confirm this is an OCR/conversion error introduced during LaTeX re-typesetting, not an error in the original book itself. / 确认此问题为识别或转换引入的误差（非原书本身的错误）。
+          required: true

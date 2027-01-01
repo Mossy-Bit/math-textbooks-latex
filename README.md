@@ -138,6 +138,6 @@ math-textbooks-latex/
 3. 执行 `python scripts/sync_catalog.py` 同步 `README.md`、`README.en.md` 与 `docs/books.json`，并更新 [CHANGELOG.md](./CHANGELOG.md)；
 4. 提交后用 `python scripts/sync_catalog.py --tag-message YYYY-MM-DD` 生成规范注释，打日期 **Annotated Tag**（`vYYYY.MM.DD`，不单独发布 Release）并推送，使 [Tags 页面](https://github.com/Mossy-Bit/math-textbooks-latex/tags) 直接保留每次新增书目的完整记录。
 
-如在阅读中发现公式或排版勘误，欢迎提交 [勘误反馈](https://github.com/Mossy-Bit/math-textbooks-latex/issues/new?template=errata_report.yml)。
+如在阅读中发现 **AI 识别或 LaTeX 转换过程中引入的误差**（即重排版与原书不一致之处，如符号误识、漏字或排版错位），欢迎提交 [勘误反馈](https://github.com/Mossy-Bit/math-textbooks-latex/issues/new?template=errata_report.yml)；**原书本身存在的印刷笔误或学术勘误不在处理范围内**（本项目以忠实还原原书为准）。
 
 <p align="right">∎</p>
