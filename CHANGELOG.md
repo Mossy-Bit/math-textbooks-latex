@@ -6,6 +6,14 @@ This changelog records each batch of newly added titles and typesetting fixes by
 
 ---
 
+## [2027-01-02] — Tag `v2027.01.02`
+
+### 新增书目 / Added（1 本）
+
+- **[数学分析 / Mathematical Analysis]** 《数学分析习题课讲义（第2版）上册》— 谢惠民 等（高等教育出版社 2018 · 442 页 · PDF 2.20 MB · 源码 0.72 MB）
+
+---
+
 ## [2027-01-01] — Tag `v2027.01.01`
 
 ### 新增书目 / Added（5 本）

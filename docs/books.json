@@ -3,7 +3,7 @@
   "repository": "Mossy-Bit/math-textbooks-latex",
   "default_branch": "main",
   "pages_url": "https://mossy-bit.github.io/math-textbooks-latex/",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "groups": [
     {
       "id": "analysis",
@@ -84,6 +84,31 @@
       "pdf_path": "books/mathematical-analysis/数学分析（第3版）下册-陈纪修/数学分析（第3版）下册-陈纪修_LaTeX重排.pdf",
       "source_path": "books/mathematical-analysis/数学分析（第3版）下册-陈纪修/数学分析（第3版）下册-陈纪修_LaTeX源码.zip",
       "tags": ["数学分析", "第3版", "下册", "复旦", "高等教育出版社", "陈纪修"]
+    },
+    {
+      "id": "mathematical-analysis-exercises-2e-vol1-xie-huimin",
+      "std_name": "数学分析习题课讲义（第2版）上册-谢惠民",
+      "title": "数学分析习题课讲义",
+      "title_en": "Lecture Notes on Exercises in Mathematical Analysis",
+      "edition": "第2版 上册",
+      "edition_en": "2nd Ed., Vol. 1",
+      "kind": "guide",
+      "author": "谢惠民 等",
+      "author_en": "Xie Huimin et al.",
+      "publisher": "高等教育出版社",
+      "publisher_en": "Higher Education Press",
+      "publish_year": 2018,
+      "isbn": "978-7-04-049851-6",
+      "category": "mathematical-analysis",
+      "pages": 442,
+      "typeset_size_mb": 2.20,
+      "source_size_mb": 0.72,
+      "engine": "XeLaTeX",
+      "added_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "pdf_path": "books/mathematical-analysis/数学分析习题课讲义（第2版）上册-谢惠民/数学分析习题课讲义（第2版）上册-谢惠民_LaTeX重排.pdf",
+      "source_path": "books/mathematical-analysis/数学分析习题课讲义（第2版）上册-谢惠民/数学分析习题课讲义（第2版）上册-谢惠民_LaTeX源码.zip",
+      "tags": ["数学分析", "习题课讲义", "第2版", "上册", "高等教育出版社", "谢惠民"]
     },
     {
       "id": "mathematical-analysis-exercises-2e-vol2-xie-huimin",

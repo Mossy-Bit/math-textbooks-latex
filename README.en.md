@@ -49,10 +49,10 @@ Three complementary search paths are maintained for this archive:
 <!-- STATS:START -->
 | Metric | Current Value |
 | :--- | :--- |
-| Indexed Titles | **5 books** across **2** sub-disciplines (**1,714 pages**) |
-| Total PDF Size | **10.52 MB** |
-| Total LaTeX Source Archives | **4.32 MB** |
-| Last Updated | `2027-01-01` |
+| Indexed Titles | **6 books** across **2** sub-disciplines (**2,156 pages**) |
+| Total PDF Size | **12.72 MB** |
+| Total LaTeX Source Archives | **5.04 MB** |
+| Last Updated | `2027-01-02` |
 <!-- STATS:END -->
 
 ### 3.2 Recent Additions
@@ -60,6 +60,8 @@ Three complementary search paths are maintained for this archive:
 Each update batch is recorded via an annotated date tag (`vYYYY.MM.DD`, expandable directly via `···` on the [Tags page](https://github.com/Mossy-Bit/math-textbooks-latex/tags)) alongside [CHANGELOG.md](./CHANGELOG.md):
 
 <!-- RECENT:START -->
+- **`2027-01-02`** · Tag [`v2027.01.02`](https://github.com/Mossy-Bit/math-textbooks-latex/tags) (1 added)
+  - `[Mathematical Analysis]` **Lecture Notes on Exercises in Mathematical Analysis** (2nd Ed., Vol. 1) (*数学分析习题课讲义*) — Xie Huimin et al. (442 pp. · PDF 2.20 MB · TeX 0.72 MB)
 - **`2027-01-01`** · Tag [`v2027.01.01`](https://github.com/Mossy-Bit/math-textbooks-latex/tags) (5 added)
   - `[Mathematical Analysis]` **Mathematical Analysis** (3rd Ed., Vol. 2) (*数学分析*) — Chen Jixiu et al. (442 pp. · PDF 3.21 MB · TeX 1.88 MB)
   - `[Mathematical Analysis]` **Lecture Notes on Exercises in Mathematical Analysis** (2nd Ed., Vol. 2) (*数学分析习题课讲义*) — Xie Huimin et al. (421 pp. · PDF 2.21 MB · TeX 0.91 MB)
@@ -80,6 +82,7 @@ Each update batch is recorded via an annotated date tag (`vYYYY.MM.DD`, expandab
 | Title & Edition | Author | Publisher | Pages | PDF | TeX Source | Added | Files |
 | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
 | **Mathematical Analysis** (3rd Ed., Vol. 2)<br/><sub>数学分析</sub> | Chen Jixiu et al. | Higher Education Press (2019) | 442 | 3.21 MB | 1.88 MB | `2027-01-01` | [Preview](./books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE_LaTeX%E9%87%8D%E6%8E%92.pdf) · [PDF](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE_LaTeX%E9%87%8D%E6%8E%92.pdf) · [TeX](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE_LaTeX%E6%BA%90%E7%A0%81.zip) |
+| **Lecture Notes on Exercises in Mathematical Analysis** (2nd Ed., Vol. 1)<br/><sub>数学分析习题课讲义</sub> | Xie Huimin et al. | Higher Education Press (2018) | 442 | 2.20 MB | 0.72 MB | `2027-01-02` | [Preview](./books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [PDF](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [TeX](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E6%BA%90%E7%A0%81.zip) |
 | **Lecture Notes on Exercises in Mathematical Analysis** (2nd Ed., Vol. 2)<br/><sub>数学分析习题课讲义</sub> | Xie Huimin et al. | Higher Education Press (2019) | 421 | 2.21 MB | 0.91 MB | `2027-01-01` | [Preview](./books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [PDF](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [TeX](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E6%BA%90%E7%A0%81.zip) |
 
 #### Complex Analysis (`books/complex-analysis/`)

@@ -49,10 +49,10 @@
 <!-- STATS:START -->
 | 统计项 | 当前数据 |
 | :--- | :--- |
-| 已收录书目 | **5 本**（覆盖 **2** 个数学方向，累计 **1,714 页**） |
-| 成品 PDF 总计 | **10.52 MB** |
-| LaTeX 源码包总计 | **4.32 MB** |
-| 最近更新日期 | `2027-01-01` |
+| 已收录书目 | **6 本**（覆盖 **2** 个数学方向，累计 **2,156 页**） |
+| 成品 PDF 总计 | **12.72 MB** |
+| LaTeX 源码包总计 | **5.04 MB** |
+| 最近更新日期 | `2027-01-02` |
 <!-- STATS:END -->
 
 ### 3.2 最近收录记录
@@ -60,6 +60,8 @@
 每次批次更新均在 [Tags 页面](https://github.com/Mossy-Bit/math-textbooks-latex/tags) 以带注释的日期标签（`vYYYY.MM.DD`，点击标签旁 `···` 可直接展开书目明细）与 [CHANGELOG.md](./CHANGELOG.md) 同步留档：
 
 <!-- RECENT:START -->
+- **`2027-01-02`** · Tag [`v2027.01.02`](https://github.com/Mossy-Bit/math-textbooks-latex/tags)（新增 1 本）
+  - `[数学分析]` 《数学分析习题课讲义》（第2版 上册） — 谢惠民 等（442 页 · PDF 2.20 MB · 源码 0.72 MB）
 - **`2027-01-01`** · Tag [`v2027.01.01`](https://github.com/Mossy-Bit/math-textbooks-latex/tags)（新增 5 本）
   - `[数学分析]` 《数学分析》（第3版 下册） — 陈纪修 等（442 页 · PDF 3.21 MB · 源码 1.88 MB）
   - `[数学分析]` 《数学分析习题课讲义》（第2版 下册） — 谢惠民 等（421 页 · PDF 2.21 MB · 源码 0.91 MB）
@@ -80,6 +82,7 @@
 | 书名与版次 | 作者 | 出版社 | 页数 | PDF 体积 | 源码体积 | 收录日期 | 获取 |
 | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
 | **数学分析**（第3版 下册） | 陈纪修 等 | 高等教育出版社 (2019) | 442 | 3.21 MB | 1.88 MB | `2027-01-01` | [预览](./books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE_LaTeX%E9%87%8D%E6%8E%92.pdf) · [PDF](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE_LaTeX%E9%87%8D%E6%8E%92.pdf) · [源码](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E9%99%88%E7%BA%AA%E4%BF%AE_LaTeX%E6%BA%90%E7%A0%81.zip) |
+| **数学分析习题课讲义**（第2版 上册） | 谢惠民 等 | 高等教育出版社 (2018) | 442 | 2.20 MB | 0.72 MB | `2027-01-02` | [预览](./books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [PDF](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [源码](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8A%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E6%BA%90%E7%A0%81.zip) |
 | **数学分析习题课讲义**（第2版 下册） | 谢惠民 等 | 高等教育出版社 (2019) | 421 | 2.21 MB | 0.91 MB | `2027-01-01` | [预览](./books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [PDF](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E9%87%8D%E6%8E%92.pdf) · [源码](https://github.com/Mossy-Bit/math-textbooks-latex/raw/main/books/mathematical-analysis/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%B9%A0%E9%A2%98%E8%AF%BE%E8%AE%B2%E4%B9%89%EF%BC%88%E7%AC%AC2%E7%89%88%EF%BC%89%E4%B8%8B%E5%86%8C-%E8%B0%A2%E6%83%A0%E6%B0%91_LaTeX%E6%BA%90%E7%A0%81.zip) |
 
 #### 复变函数（`books/complex-analysis/`）
