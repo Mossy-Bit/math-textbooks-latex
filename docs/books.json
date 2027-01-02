@@ -4,6 +4,11 @@
   "default_branch": "main",
   "pages_url": "https://mossy-bit.github.io/math-textbooks-latex/",
   "updated_at": "2027-01-02",
+  "changelog_notes": {
+    "2027-01-02": [
+      "移除中英文书目表与在线检索页的 PDF 在线预览按钮（GitHub 无法稳定渲染大页数矢量 PDF），统一改为直接下载 PDF 与源码 ZIP。 / Removed PDF preview buttons across README tables and web catalog; download PDF & TeX ZIP directly."
+    ]
+  },
   "groups": [
     {
       "id": "analysis",

@@ -169,13 +169,12 @@ def render_catalog(data: dict, lang: str) -> str:
                 sections.append("| 书名与版次 | 作者 | 出版社 | 页数 | PDF 体积 | 源码体积 | 收录日期 | 获取 |")
                 sections.append("| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |")
                 for b in cat_books:
-                    pdf_url = f"./{quote_rel_path(b['pdf_path'])}"
                     pdf_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['pdf_path'])}"
                     src_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['source_path'])}"
                     ed = f"（{b['edition']}）" if b.get("edition") and f"（{b['edition']}）" not in b["title"] else ""
                     title_col = f"**{b['title']}**{ed}"
                     pub_col = f"{b['publisher']} ({b['publish_year']})"
-                    links = f"[预览]({pdf_url}) · [PDF]({pdf_raw}) · [源码]({src_raw})"
+                    links = f"[下载 PDF]({pdf_raw}) · [源码 ZIP]({src_raw})"
                     sections.append(
                         f"| {title_col} | {b['author']} | {pub_col} | {b['pages']} | "
                         f"{b['typeset_size_mb']:.2f} MB | {b['source_size_mb']:.2f} MB | `{b['added_at']}` | {links} |"
@@ -186,13 +185,12 @@ def render_catalog(data: dict, lang: str) -> str:
                 sections.append("| Title & Edition | Author | Publisher | Pages | PDF | TeX Source | Added | Files |")
                 sections.append("| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |")
                 for b in cat_books:
-                    pdf_url = f"./{quote_rel_path(b['pdf_path'])}"
                     pdf_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['pdf_path'])}"
                     src_raw = f"https://github.com/{repo}/raw/{branch}/{quote_rel_path(b['source_path'])}"
                     ed = f" ({b['edition_en']})" if b.get("edition_en") else ""
                     title_col = f"**{b['title_en']}**{ed}<br/><sub>{b['title']}</sub>"
                     pub_col = f"{b['publisher_en']} ({b['publish_year']})"
-                    links = f"[Preview]({pdf_url}) · [PDF]({pdf_raw}) · [TeX]({src_raw})"
+                    links = f"[Download PDF]({pdf_raw}) · [TeX ZIP]({src_raw})"
                     sections.append(
                         f"| {title_col} | {b['author_en']} | {pub_col} | {b['pages']} | "
                         f"{b['typeset_size_mb']:.2f} MB | {b['source_size_mb']:.2f} MB | `{b['added_at']}` | {links} |"
@@ -225,6 +223,12 @@ def render_tag_message(data: dict, target_date: str) -> str:
             c = cat_map[b["category"]]["name_zh"]
             ed = f"（{b['edition']}）" if b.get("edition") and f"（{b['edition']}）" not in b["title"] else ""
             lines.append(f"- [{c}] 《{b['title']}》{ed} — {b['author']}")
+        lines.append("")
+    extra_notes = data.get("changelog_notes", {}).get(target_date, [])
+    if extra_notes:
+        lines.append("优化与调整 / Changed:")
+        for note in extra_notes:
+            lines.append(f"- {note}")
         lines.append("")
     lines.append(f"完整记录见 CHANGELOG.md / Full log in CHANGELOG.md")
     return "\n".join(lines).rstrip() + "\n"

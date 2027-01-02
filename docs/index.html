@@ -997,7 +997,6 @@
       publisher: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
       pages: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
       isbn: '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="4" y1="6" x2="4" y2="18"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="6" x2="12" y2="18"/><line x1="16" y1="6" x2="16" y2="18"/><line x1="20" y1="6" x2="20" y2="18"/></svg>',
-      preview: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
       download: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
       tex: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>',
       errata: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
@@ -1030,7 +1029,6 @@
         sortSize: "按 PDF 体积升序",
         resultMeta: (shown, total) => `显示 ${shown} / ${total} 本`,
         pages: (n) => `${n} 页`,
-        btnPreview: "预览 PDF",
         btnPdf: "下载 PDF",
         btnSource: "源码 ZIP",
         btnErrata: "勘误",
@@ -1073,8 +1071,7 @@
         sortSize: "Smallest PDF",
         resultMeta: (shown, total) => `${shown} of ${total} titles`,
         pages: (n) => `${n} pp.`,
-        btnPreview: "Preview",
-        btnPdf: "PDF",
+        btnPdf: "Download PDF",
         btnSource: "TeX ZIP",
         btnErrata: "Errata",
         btnErrataTitle: "Report OCR/conversion discrepancies vs. original book only (original book errata are out of scope)",
@@ -1379,7 +1376,6 @@
       }
 
       const buildUrls = (b) => ({
-        preview: `https://github.com/${repo}/blob/${branch}/${encodePath(b.pdf_path)}`,
         pdf: `https://github.com/${repo}/raw/${branch}/${encodePath(b.pdf_path)}`,
         src: `https://github.com/${repo}/raw/${branch}/${encodePath(b.source_path)}`,
         errata: `https://github.com/${repo}/issues/new?template=errata_report.yml&title=${encodeURIComponent("[Errata] " + b.std_name)}`,
@@ -1421,7 +1417,6 @@
                       <td class="tbl-mono">${esc(b.added_at)}</td>
                       <td>
                         <div class="tbl-links">
-                          <a href="${u.preview}" target="_blank" rel="noopener">${t.btnPreview}</a>
                           <a href="${u.pdf}" target="_blank" rel="noopener">PDF</a>
                           <a href="${u.src}" target="_blank" rel="noopener">TeX</a>
                         </div>
@@ -1477,8 +1472,7 @@
               <span>${esc(b.engine)}</span>
             </div>
             <div class="card-actions">
-              <a class="act-primary" href="${u.preview}" target="_blank" rel="noopener">${ICONS.preview}<span>${t.btnPreview}</span></a>
-              <a class="act-btn" href="${u.pdf}" target="_blank" rel="noopener">${ICONS.download}<span>${t.btnPdf}</span></a>
+              <a class="act-primary" href="${u.pdf}" target="_blank" rel="noopener">${ICONS.download}<span>${t.btnPdf}</span></a>
               <a class="act-btn" href="${u.src}" target="_blank" rel="noopener">${ICONS.tex}<span>${t.btnSource}</span></a>
               <a class="act-errata" href="${u.errata}" title="${esc(t.btnErrataTitle)}" target="_blank" rel="noopener">${ICONS.errata}<span>${t.btnErrata}</span></a>
             </div>

@@ -12,6 +12,11 @@ This changelog records each batch of newly added titles and typesetting fixes by
 
 - **[数学分析 / Mathematical Analysis]** 《数学分析习题课讲义（第2版）上册》— 谢惠民 等（高等教育出版社 2018 · 442 页 · PDF 2.20 MB · 源码 0.72 MB）
 
+### 优化与调整 / Changed
+
+- 移除中英文书目表与在线检索页的 PDF 在线预览按钮（GitHub 无法稳定渲染大页数矢量 PDF），统一改为直接下载成品 PDF 与源码 ZIP。
+- 明确勘误受理范围：仅受理 AI 识别与 LaTeX 转换过程中引入的与原书不符的误差，原书本身错误照录不改。
+
 ---
 
 ## [2027-01-01] — Tag `v2027.01.01`
